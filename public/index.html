@@ -24,6 +24,7 @@
         <button class="nav-item" data-view="drama"><span class="nav-icon">▣</span><span data-i18n="dramaStudio">Drama Studio</span></button>
         <button class="nav-item" data-view="image"><span class="nav-icon">✳</span><span data-i18n="imageStudio">Image Studio</span><span class="nav-tag">AI</span></button>
         <button class="nav-item" data-view="video"><span class="nav-icon">▶</span><span data-i18n="videoStudio">Video Studio</span><span class="nav-tag">AI</span></button>
+        <button class="nav-item" data-view="mockup"><span class="nav-icon">▱</span><span data-i18n="mockupStudio">Calendar mockup</span></button>
         <button class="nav-item" data-view="editor"><span class="nav-icon">◈</span><span data-i18n="editor">AI Editor</span></button>
         <button class="nav-item" data-view="library"><span class="nav-icon">▦</span><span data-i18n="library">My creations</span></button>
       </nav>
@@ -108,6 +109,64 @@
           </section>
         </div>
         <footer><span>© 2026 Pixora AI</span><span data-i18n="footer">Made for the next generation of creators.</span><span>v0.1.0 · Foundation</span></footer>
+      </section>
+
+      <section class="content mockup-studio-view" id="mockupStudioView" hidden>
+        <div class="mockup-page-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="mockupEyebrow">MOCKUP STUDIO</span></div>
+            <h1 data-i18n="mockupTitle">Perspective calendar</h1>
+            <p class="subtitle" data-i18n="mockupDescription">Place your calendar artwork onto a mockup photo, adjust its four corners, and export a PNG.</p>
+          </div>
+        </div>
+        <div class="mockup-layout">
+          <section class="panel mockup-controls">
+            <label class="mockup-upload-card" for="mockupBackgroundInput">
+              <span class="mockup-upload-icon">▧</span>
+              <b data-i18n="mockupBackgroundLabel">Mockup photo</b>
+              <span class="secondary-button mockup-upload-button" data-i18n="mockupChooseBackground">Choose mockup photo</span>
+              <small id="mockupBackgroundName" data-i18n="mockupNoBackground">No mockup photo selected</small>
+              <input id="mockupBackgroundInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            <label class="mockup-upload-card" for="mockupArtworkInput">
+              <span class="mockup-upload-icon">▤</span>
+              <b data-i18n="mockupArtworkLabel">Calendar artwork</b>
+              <span class="secondary-button mockup-upload-button" data-i18n="mockupChooseArtwork">Choose calendar artwork</span>
+              <small id="mockupArtworkName" data-i18n="mockupNoArtwork">No calendar artwork selected</small>
+              <input id="mockupArtworkInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            <small class="mockup-upload-hint" data-i18n="mockupUploadHint">PNG, JPG, or WEBP · 20 MB maximum per image</small>
+            <div class="mockup-corner-section">
+              <h2 data-i18n="mockupCornerTitle">Position the four corners</h2>
+              <p data-i18n="mockupCornerInstructions">Select a corner, then click the photo to place it. Repeat in order for all four corners.</p>
+              <div class="mockup-corner-grid" role="group" aria-label="Perspective corners">
+                <button type="button" class="mockup-corner-button is-selected" data-mockup-corner="0" data-i18n="mockupCornerTL">Top left</button>
+                <button type="button" class="mockup-corner-button" data-mockup-corner="1" data-i18n="mockupCornerTR">Top right</button>
+                <button type="button" class="mockup-corner-button" data-mockup-corner="2" data-i18n="mockupCornerBR">Bottom right</button>
+                <button type="button" class="mockup-corner-button" data-mockup-corner="3" data-i18n="mockupCornerBL">Bottom left</button>
+              </div>
+            </div>
+            <label class="mockup-field-label" for="mockupBlendMode" data-i18n="mockupBlendMode">Blend mode</label>
+            <select id="mockupBlendMode">
+              <option value="source-over" data-i18n="mockupBlendNormal">Normal</option>
+              <option value="multiply" data-i18n="mockupBlendMultiply">Multiply</option>
+            </select>
+            <label class="mockup-field-label" for="mockupOpacity"><span data-i18n="mockupOpacity">Opacity</span><output id="mockupOpacityValue">100%</output></label>
+            <input id="mockupOpacity" type="range" min="0" max="100" value="100">
+            <div class="mockup-actions">
+              <button type="button" class="secondary-button" id="mockupResetCorners" data-i18n="mockupResetCorners">Clear corners</button>
+              <button type="button" class="primary-button" id="mockupExport" disabled><span data-i18n="mockupExportPng">Export PNG</span><b>↓</b></button>
+            </div>
+          </section>
+          <section class="panel mockup-preview-panel">
+            <div class="mockup-preview-heading"><h2 data-i18n="mockupPreviewTitle">Preview</h2><span class="mockup-local-badge" data-i18n="mockupLocalOnly">Local processing</span></div>
+            <div class="mockup-canvas-frame" id="mockupCanvasFrame">
+              <canvas id="mockupCanvas" aria-label="Calendar mockup preview"></canvas>
+              <div class="mockup-preview-empty" id="mockupPreviewEmpty"><span>▧</span><p data-i18n="mockupPreviewEmpty">Choose a mockup photo to get started.</p></div>
+            </div>
+            <p class="mockup-status" id="mockupStatus" role="status" aria-live="polite"></p>
+          </section>
+        </div>
       </section>
 
       <section class="content drama-studio-view" id="dramaStudioView" hidden>

@@ -1,5 +1,11 @@
 import { DramaSessionStore } from "./drama-session.mjs";
 import {
+  isValidQuadrilateral,
+  mapToDestinationCoordinates,
+  solveAffineTransform,
+  solveInversePerspective
+} from "./mockup-studio.mjs";
+import {
   buildNarrativeRequest,
   validateContinuity
 } from "./narrative-engine.mjs";
@@ -11,6 +17,81 @@ en: {
 workspace:"WORKSPACE",overview:"Overview",imageStudio:"Image Studio",videoStudio:"Video Studio",editor:"AI Editor",library:"My creations",yourCredits:"Your credits",creditsInfo:"Credits will appear when billing is activated.",viewPlans:"View plans",freeWorkspace:"Foundation edition",foundationMode:"Foundation mode",creativeWorkspace:"YOUR CREATIVE WORKSPACE",welcome:"Create beyond",imagination:"imagination.",welcomeSub:"Turn your ideas into extraordinary visuals. Your creative universe starts here.",studioReady:"Studio foundation ready",visualCreation:"VISUAL CREATION",createImages:"Imagine it.\nSee it.",imageDescription:"Bring your ideas to life with expressive AI imagery.",openImageStudio:"Open Image Studio",motionCreation:"MOTION CREATION",createVideos:"Make ideas\nmove.",videoDescription:"Transform a prompt or still image into a cinematic concept.",openVideoStudio:"Open Video Studio",creativeTools:"CREATIVE TOOLS",startCreating:"Start creating",toolsNote:"Choose a canvas to begin",textToImage:"Text to image",textToImageSub:"Generate visuals from words",imageToVideo:"Image to video",imageToVideoSub:"Bring a still image to life",imageEditor:"Image editor",imageEditorSub:"Refine your visual direction",YOUR_LIBRARY:"YOUR LIBRARY",recentCreations:"Recent creations",viewAll:"View all ↗",nothingYet:"Your canvas is waiting.",nothingYetSub:"Your generated images and videos will appear here.",startFirst:"Start your first creation",SYSTEM:"SYSTEM",studioStatus:"Studio status",online:"ONLINE",interface:"Interface",operational:"Operational",imageEngine:"Image engine",videoEngine:"Video engine",notConnected:"Not connected",apiNotice:"Generation API awaits provider setup.",promptLabel:"Your prompt",aspectRatio:"Aspect ratio",styleLabel:"Visual style",addReference:"Add a reference image (optional)",uploadHint:"PNG, JPG or WEBP (max 5 MB)",imagePreviewEmpty:"Your generated image will appear here",videoPreviewEmpty:"Your generated video will appear here",generate:"Generate",imageModalTitle:"Image Studio",videoModalTitle:"Video Studio",imageModalDescription:"Describe the image you want to create.",videoModalDescription:"Describe the motion or scene you want to create.",providerMissing:"The studio is ready, but no AI engine is connected. No generation has been simulated.",promptRequired:"Please enter a prompt.",uploadError:"Choose a PNG, JPG or WEBP image.",uploadTooLarge:"The reference image must be 5 MB or less."},
 ar: {
 workspace:"مساحة العمل",overview:"نظرة عامة",imageStudio:"استوديو الصور",videoStudio:"استوديو الفيديو",editor:"محرر الذكاء الاصطناعي",library:"إبداعاتي",yourCredits:"رصيدك",creditsInfo:"سيظهر الرصيد عند تفعيل الفوترة.",viewPlans:"عرض الخطط",freeWorkspace:"الإصدار التأسيسي",foundationMode:"الوضع التأسيسي",creativeWorkspace:"مساحتك الإبداعية",welcome:"أطلق",imagination:"خيالك.",welcomeSub:"حوّل أفكارك إلى أعمال بصرية استثنائية. يبدأ عالمك الإبداعي من هنا.",studioReady:"الاستوديو جاهز",visualCreation:"إنشاء الصور",createImages:"تخيّلها.\nشاهدها.",imageDescription:"حوّل أفكارك إلى صور مميزة بالذكاء الاصطناعي.",openImageStudio:"افتح استوديو الصور",motionCreation:"إنشاء الفيديو",createVideos:"حرّك\nأفكارك.",videoDescription:"حوّل النص أو الصورة إلى مشهد سينمائي.",openVideoStudio:"افتح استوديو الفيديو",creativeTools:"الأدوات الإبداعية",startCreating:"ابدأ الإبداع",toolsNote:"اختر مساحة للبدء",textToImage:"نص إلى صورة",textToImageSub:"أنشئ صوراً من الكلمات",imageToVideo:"صورة إلى فيديو",imageToVideoSub:"أضف الحركة إلى صورة ثابتة",imageEditor:"محرر الصور",imageEditorSub:"حسّن أسلوبك البصري",YOUR_LIBRARY:"مكتبتك",recentCreations:"أحدث الإبداعات",viewAll:"عرض الكل ↗",nothingYet:"مساحتك تنتظر أفكارك.",nothingYetSub:"ستظهر صورك ومقاطع الفيديو هنا.",startFirst:"ابدأ أول إبداع",SYSTEM:"النظام",studioStatus:"حالة الاستوديو",online:"متصل",interface:"الواجهة",operational:"تعمل",imageEngine:"محرك الصور",videoEngine:"محرك الفيديو",notConnected:"غير متصل",apiNotice:"واجهة التوليد تنتظر إعداد مزود الخدمة.",footer:"صُنع للجيل القادم من المبدعين.",promptLabel:"وصفك",aspectRatio:"نسبة العرض",styleLabel:"النمط البصري",addReference:"أضف صورة مرجعية (اختياري)",uploadHint:"PNG أو JPG أو WEBP (حد أقصى 5 ميجابايت)",imagePreviewEmpty:"ستظهر صورتك المُنشأة هنا",videoPreviewEmpty:"سيظهر الفيديو المُنشأ هنا",generate:"إنشاء",imageModalTitle:"استوديو الصور",videoModalTitle:"استوديو الفيديو",imageModalDescription:"صف الصورة التي تريد إنشاءها.",videoModalDescription:"صف الحركة أو المشهد الذي تريد إنشاءه.",providerMissing:"الاستوديو جاهز، لكن لم يتم ربط محرك ذكاء اصطناعي. لم تتم محاكاة أي عملية إنشاء.",promptRequired:"يرجى إدخال وصف.",uploadError:"اختر صورة PNG أو JPG أو WEBP.",uploadTooLarge:"يجب ألا يتجاوز حجم الصورة المرجعية 5 ميجابايت."}
+};
+
+const mockupTranslations = {
+  fr: {
+    mockupStudio:"Mockup calendrier",mockupEyebrow:"STUDIO MOCKUP",mockupTitle:"Calendrier en perspective",
+    mockupDescription:"Incrustez votre visuel de calendrier sur une photo de mockup, ajustez les quatre coins et exportez un PNG.",
+    mockupPreviewTitle:"Aperçu",mockupLocalOnly:"Traitement local",
+    mockupBackgroundLabel:"Photo du mockup",mockupArtworkLabel:"Visuel du calendrier",
+    mockupChooseBackground:"Importer la photo du mockup",mockupChooseArtwork:"Importer le visuel du calendrier",
+    mockupNoBackground:"Aucune photo de mockup sélectionnée",mockupNoArtwork:"Aucun visuel de calendrier sélectionné",
+    mockupUploadHint:"PNG, JPG ou WEBP · 20 Mo maximum par image",
+    mockupCornerTitle:"Positionner les quatre coins",
+    mockupCornerInstructions:"Choisissez un coin puis cliquez sur la photo. Répétez pour les quatre coins dans l'ordre.",
+    mockupCornerTL:"Haut gauche",mockupCornerTR:"Haut droite",mockupCornerBR:"Bas droite",mockupCornerBL:"Bas gauche",
+    mockupBlendMode:"Mode de fusion",mockupBlendNormal:"Normal",mockupBlendMultiply:"Produit (Multiply)",
+    mockupOpacity:"Opacité",mockupResetCorners:"Effacer les coins",mockupExportPng:"Exporter en PNG",
+    mockupPreviewEmpty:"Importez une photo de mockup pour commencer.",
+    mockupNeedArtwork:"Importez le visuel du calendrier.",
+    mockupNeedCorners:"Placez les quatre coins sur la photo pour prévisualiser le résultat.",
+    mockupInvalidCorners:"Les coins se croisent ou ne forment pas un quadrilatère valide. Ajustez leur position.",
+    mockupPreviewReady:"Aperçu prêt. L'export est calculé à la résolution de l'image du mockup.",
+    mockupImageInvalid:"Le fichier doit être une image PNG, JPG ou WEBP.",
+    mockupImageTooLarge:"Chaque image doit faire 20 Mo maximum.",
+    mockupImageLoadError:"Impossible de lire cette image.",
+    mockupExportError:"L'export PNG a échoué. Vérifiez la taille des images puis réessayez.",
+    mockupCornerSelected:"Coin sélectionné : {corner}"
+  },
+  en: {
+    mockupStudio:"Calendar mockup",mockupEyebrow:"MOCKUP STUDIO",mockupTitle:"Perspective calendar",
+    mockupDescription:"Place your calendar artwork onto a mockup photo, adjust its four corners, and export a PNG.",
+    mockupPreviewTitle:"Preview",mockupLocalOnly:"Local processing",
+    mockupBackgroundLabel:"Mockup photo",mockupArtworkLabel:"Calendar artwork",
+    mockupChooseBackground:"Choose mockup photo",mockupChooseArtwork:"Choose calendar artwork",
+    mockupNoBackground:"No mockup photo selected",mockupNoArtwork:"No calendar artwork selected",
+    mockupUploadHint:"PNG, JPG, or WEBP · 20 MB maximum per image",
+    mockupCornerTitle:"Position the four corners",
+    mockupCornerInstructions:"Select a corner, then click the photo to place it. Repeat in order for all four corners.",
+    mockupCornerTL:"Top left",mockupCornerTR:"Top right",mockupCornerBR:"Bottom right",mockupCornerBL:"Bottom left",
+    mockupBlendMode:"Blend mode",mockupBlendNormal:"Normal",mockupBlendMultiply:"Multiply",
+    mockupOpacity:"Opacity",mockupResetCorners:"Clear corners",mockupExportPng:"Export PNG",
+    mockupPreviewEmpty:"Choose a mockup photo to get started.",
+    mockupNeedArtwork:"Choose the calendar artwork.",
+    mockupNeedCorners:"Place all four corners on the photo to preview the result.",
+    mockupInvalidCorners:"The corners cross or do not form a valid quadrilateral. Adjust their positions.",
+    mockupPreviewReady:"Preview ready. Export uses the mockup image resolution.",
+    mockupImageInvalid:"Choose a PNG, JPG, or WEBP image.",
+    mockupImageTooLarge:"Each image must be 20 MB or smaller.",
+    mockupImageLoadError:"Could not read this image.",
+    mockupExportError:"PNG export failed. Check image sizes and try again.",
+    mockupCornerSelected:"Selected corner: {corner}"
+  },
+  ar: {
+    mockupStudio:"نموذج التقويم",mockupEyebrow:"استوديو النماذج",mockupTitle:"تقويم بمنظور واقعي",
+    mockupDescription:"أدرج تصميم التقويم على صورة نموذج، واضبط الزوايا الأربع، ثم صدّر ملف PNG.",
+    mockupPreviewTitle:"معاينة",mockupLocalOnly:"معالجة محلية",
+    mockupBackgroundLabel:"صورة النموذج",mockupArtworkLabel:"تصميم التقويم",
+    mockupChooseBackground:"اختر صورة النموذج",mockupChooseArtwork:"اختر تصميم التقويم",
+    mockupNoBackground:"لم يتم اختيار صورة نموذج",mockupNoArtwork:"لم يتم اختيار تصميم التقويم",
+    mockupUploadHint:"PNG أو JPG أو WEBP · الحد الأقصى 20 ميغابايت لكل صورة",
+    mockupCornerTitle:"ضبط الزوايا الأربع",
+    mockupCornerInstructions:"اختر زاوية ثم انقر على الصورة لوضعها. كرر ذلك بالترتيب للزوايا الأربع.",
+    mockupCornerTL:"أعلى اليسار",mockupCornerTR:"أعلى اليمين",mockupCornerBR:"أسفل اليمين",mockupCornerBL:"أسفل اليسار",
+    mockupBlendMode:"وضع المزج",mockupBlendNormal:"عادي",mockupBlendMultiply:"ضرب (Multiply)",
+    mockupOpacity:"العتامة",mockupResetCorners:"مسح الزوايا",mockupExportPng:"تصدير PNG",
+    mockupPreviewEmpty:"اختر صورة نموذج للبدء.",
+    mockupNeedArtwork:"اختر تصميم التقويم.",
+    mockupNeedCorners:"ضع الزوايا الأربع على الصورة لمعاينة النتيجة.",
+    mockupInvalidCorners:"الزوايا متقاطعة أو لا تشكل شكلاً رباعياً صالحاً. عدّل مواقعها.",
+    mockupPreviewReady:"المعاينة جاهزة. يتم التصدير بدقة صورة النموذج.",
+    mockupImageInvalid:"اختر صورة بصيغة PNG أو JPG أو WEBP.",
+    mockupImageTooLarge:"يجب ألا يتجاوز حجم كل صورة 20 ميغابايت.",
+    mockupImageLoadError:"تعذرت قراءة هذه الصورة.",
+    mockupExportError:"تعذر تصدير PNG. تحقق من أحجام الصور ثم أعد المحاولة.",
+    mockupCornerSelected:"الزاوية المحددة: {corner}"
+  }
 };
 
 const dramaTranslations = {
@@ -770,7 +851,7 @@ let editingSceneInitialRelationshipState = null;
 let editingDialogueId = null;
 let editingSecretPlanId = null;
 let continuityIssues = [];
-const viewTranslationKeys = {home:"overview",drama:"dramaStudio",image:"imageStudio",video:"videoStudio",editor:"editor",library:"library",plans:"viewPlans"};
+const viewTranslationKeys = {home:"overview",drama:"dramaStudio",image:"imageStudio",video:"videoStudio",mockup:"mockupStudio",editor:"editor",library:"library",plans:"viewPlans"};
 const genreTranslationKeys = {drama:"genreDrama",romance:"genreRomance",thriller:"genreThriller",crime:"genreCrime",historical:"genreHistorical",fantasy:"genreFantasy",scifi:"genreScifi",horror:"genreHorror",comedy:"genreComedy",adventure:"genreAdventure"};
 const languageTranslationKeys = {fr:"languageFrench",en:"languageEnglish",ar:"languageArabic"};
 const audienceTranslationKeys = {general:"audienceGeneral",family:"audienceFamily",teen:"audienceTeen",adult:"audienceAdult"};
@@ -781,6 +862,7 @@ const importanceTranslationKeys = {milestone:"eventMilestone",reveal:"eventRevea
 const $ = (id) => document.getElementById(id);
 function translation(lang,key){
   return translations[lang][key]
+    || mockupTranslations[lang][key]
     || dramaTranslations[lang][key]
     || narrativeTranslations[lang][key]
     || phase4Translations[lang][key];
@@ -807,6 +889,7 @@ function setLanguage(lang){
   renderScriptEditor();
   renderSecretPlans();
   renderContinuityIssues();
+  renderMockup();
   if(editingCharacterId){
     $("characterFormTitle").textContent=t("characterEditTitle");
     $("characterSubmitLabel").textContent=t("characterUpdateButton");
@@ -1900,6 +1983,143 @@ function openStudio(type){
   $("prompt").focus();
 }
 function closeStudio(){$("studioModal").hidden=true;}
+const mockupState={background:null,artwork:null,corners:[null,null,null,null],selectedCorner:0};
+const mockupMaxFileBytes=20*1024*1024;
+const mockupMaxDimension=8192;
+function mockupStatus(key){$("mockupStatus").textContent=key?t(key):"";}
+function clearMockupCorners(){
+  mockupState.corners=[null,null,null,null];
+  renderMockup();
+}
+function drawPerspectiveArtwork(context,canvas,homography){
+  const cells=32;
+  const pointAt=(column,row)=>mapToDestinationCoordinates(column/cells,row/cells,homography);
+  const sourcePoint=(column,row)=>({
+    x:(column/cells)*mockupState.artwork.width,
+    y:(row/cells)*mockupState.artwork.height
+  });
+  const drawTriangle=(gridPoints)=>{
+    const destination=gridPoints.map(([column,row])=>{
+      const point=pointAt(column,row);
+      return{x:point.x*canvas.width,y:point.y*canvas.height};
+    });
+    const source=gridPoints.map(([column,row])=>sourcePoint(column,row));
+    const transform=solveAffineTransform(source,destination);
+    context.save();
+    context.beginPath();
+    context.moveTo(destination[0].x,destination[0].y);
+    context.lineTo(destination[1].x,destination[1].y);
+    context.lineTo(destination[2].x,destination[2].y);
+    context.closePath();
+    context.clip();
+    context.transform(transform.a,transform.b,transform.c,transform.d,transform.e,transform.f);
+    context.drawImage(mockupState.artwork,0,0);
+    context.restore();
+  };
+  for(let row=0;row<cells;row+=1){
+    for(let column=0;column<cells;column+=1){
+      const topLeft=[column,row],topRight=[column+1,row];
+      const bottomRight=[column+1,row+1],bottomLeft=[column,row+1];
+      drawTriangle([topLeft,topRight,bottomRight]);
+      drawTriangle([topLeft,bottomRight,bottomLeft]);
+    }
+  }
+}
+function renderMockup(showCornerMarkers=true){
+  const canvas=$("mockupCanvas");
+  const context=canvas.getContext("2d");
+  const background=mockupState.background;
+  $("mockupPreviewEmpty").hidden=Boolean(background);
+  $("mockupExport").disabled=true;
+  context.clearRect(0,0,canvas.width,canvas.height);
+  if(!background){
+    canvas.width=0;canvas.height=0;
+    mockupStatus("mockupPreviewEmpty");
+    return;
+  }
+  const scale=Math.min(1,mockupMaxDimension/Math.max(background.width,background.height));
+  const width=Math.max(1,Math.round(background.width*scale));
+  const height=Math.max(1,Math.round(background.height*scale));
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  context.drawImage(background,0,0,width,height);
+  const allCornersSet=mockupState.corners.every(Boolean);
+  let valid=false;
+  if(allCornersSet){
+    valid=isValidQuadrilateral(mockupState.corners);
+    if(valid&&mockupState.artwork){
+      try{
+        const homography=solveInversePerspective(mockupState.corners);
+        context.save();
+        context.globalAlpha=Number($("mockupOpacity").value)/100;
+        context.globalCompositeOperation=$("mockupBlendMode").value;
+        drawPerspectiveArtwork(context,canvas,homography);
+        context.restore();
+        $("mockupExport").disabled=false;
+      }catch(error){
+        context.restore?.();
+        mockupStatus("mockupInvalidCorners");
+        return;
+      }
+    }
+  }
+  if(showCornerMarkers){
+    mockupState.corners.forEach((point,index)=>{
+      if(!point)return;
+      context.beginPath();
+      context.arc(point.x*width,point.y*height,Math.max(7,width/180),0,Math.PI*2);
+      context.fillStyle=index===mockupState.selectedCorner?"#c0aaff":"#8c78ef";
+      context.fill();
+      context.lineWidth=Math.max(2,width/900);
+      context.strokeStyle="#ffffff";
+      context.stroke();
+    });
+  }
+  if(!mockupState.artwork)mockupStatus("mockupNeedArtwork");
+  else if(!allCornersSet)mockupStatus("mockupNeedCorners");
+  else if(!valid)mockupStatus("mockupInvalidCorners");
+  else mockupStatus("mockupPreviewReady");
+}
+async function loadMockupImage(file,target){
+  if(!file)return;
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+    mockupStatus("mockupImageInvalid");return;
+  }
+  if(file.size>mockupMaxFileBytes){mockupStatus("mockupImageTooLarge");return;}
+  try{
+    const bitmap=await createImageBitmap(file);
+    const previous=mockupState[target];
+    mockupState[target]=bitmap;
+    if(previous)previous.close();
+    const nameId=target==="background"?"mockupBackgroundName":"mockupArtworkName";
+    $(nameId).textContent=file.name;
+    if(target==="background")clearMockupCorners();
+    renderMockup();
+  }catch(error){
+    mockupStatus("mockupImageLoadError");
+  }
+}
+async function exportMockupPng(){
+  if(!mockupState.background||!mockupState.artwork
+    ||!mockupState.corners.every(Boolean)||!isValidQuadrilateral(mockupState.corners))return;
+  renderMockup(false);
+  try{
+    const blob=await new Promise((resolve,reject)=>{
+      $("mockupCanvas").toBlob(result=>{
+        if(result)resolve(result);else reject(new Error("Canvas PNG encoding failed."));
+      },"image/png");
+    });
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="pixora-calendar-mockup.png";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(error){
+    mockupStatus("mockupExportError");
+  }finally{
+    renderMockup();
+  }
+}
 function navigate(view){
   currentView=view;
   $("crumb").textContent=t(viewTranslationKeys[view]||"overview");
@@ -1908,6 +2128,7 @@ function navigate(view){
   const isDrama=view==="drama";
   $("dashboardView").hidden=isDrama;
   $("dramaStudioView").hidden=!isDrama;
+  $("mockupStudioView").hidden=view!=="mockup";
   if(isDrama){
     showDramaPanel("overview");
     return;
@@ -1925,6 +2146,34 @@ function navigate(view){
   }
 }
 document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.view)));
+document.querySelectorAll("[data-mockup-corner]").forEach(button=>button.addEventListener("click",()=>{
+  mockupState.selectedCorner=Number(button.dataset.mockupCorner);
+  document.querySelectorAll("[data-mockup-corner]").forEach(cornerButton=>{
+    cornerButton.classList.toggle("is-selected",cornerButton===button);
+  });
+  const label=t(button.dataset.i18n);
+  renderMockup();
+  $("mockupStatus").textContent=t("mockupCornerSelected").replace("{corner}",label);
+}));
+$("mockupBackgroundInput").addEventListener("change",event=>loadMockupImage(event.currentTarget.files[0],"background"));
+$("mockupArtworkInput").addEventListener("change",event=>loadMockupImage(event.currentTarget.files[0],"artwork"));
+$("mockupCanvas").addEventListener("click",event=>{
+  if(!mockupState.background)return;
+  const bounds=event.currentTarget.getBoundingClientRect();
+  const x=(event.clientX-bounds.left)/bounds.width;
+  const y=(event.clientY-bounds.top)/bounds.height;
+  if(x<0||x>1||y<0||y>1)return;
+  mockupState.corners[mockupState.selectedCorner]={x,y};
+  renderMockup();
+});
+$("mockupBlendMode").addEventListener("change",renderMockup);
+$("mockupOpacity").addEventListener("input",event=>{
+  $("mockupOpacityValue").value=`${event.currentTarget.value}%`;
+  $("mockupOpacityValue").textContent=`${event.currentTarget.value}%`;
+  renderMockup();
+});
+$("mockupResetCorners").addEventListener("click",clearMockupCorners);
+$("mockupExport").addEventListener("click",exportMockupPng);
 document.querySelectorAll("[data-drama-tab]").forEach(tab=>tab.addEventListener("click",()=>showDramaPanel(tab.dataset.dramaTab)));
 document.querySelectorAll("[data-drama-goto]").forEach(button=>button.addEventListener("click",()=>showDramaPanel(button.dataset.dramaGoto)));
 $("dramaStudioView").addEventListener("click",e=>{
