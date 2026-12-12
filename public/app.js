@@ -2126,9 +2126,11 @@ function navigate(view){
   document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.view===view));
   $("sidebar").classList.remove("open");
   const isDrama=view==="drama";
-  $("dashboardView").hidden=isDrama;
+  const isMockup=view==="mockup";
+  $("dashboardView").hidden=isDrama||isMockup;
   $("dramaStudioView").hidden=!isDrama;
-  $("mockupStudioView").hidden=view!=="mockup";
+  $("mockupStudioView").hidden=!isMockup;
+  window.scrollTo(0,0);
   if(isDrama){
     showDramaPanel("overview");
     return;
