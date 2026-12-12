@@ -49,6 +49,30 @@ test("perspective mapping projects artwork corners onto the selected mockup corn
   });
 });
 
+test("normalized stage-two calendar corners remain valid for composition and export", () => {
+  const corners = [
+    { x: 0.2, y: 0.2 },
+    { x: 0.8, y: 0.2 },
+    { x: 0.8, y: 0.8 },
+    { x: 0.2, y: 0.8 }
+  ];
+  const artworkCorners = [
+    { u: 0, v: 0 },
+    { u: 1, v: 0 },
+    { u: 1, v: 1 },
+    { u: 0, v: 1 }
+  ];
+
+  assert.equal(isValidQuadrilateral(corners), true);
+
+  const perspective = solveInversePerspective(corners);
+  artworkCorners.forEach(({ u, v }, index) => {
+    const mapped = mapToDestinationCoordinates(u, v, perspective);
+    assert.ok(Math.abs(mapped.x - corners[index].x) < 1e-9);
+    assert.ok(Math.abs(mapped.y - corners[index].y) < 1e-9);
+  });
+});
+
 test("affine mesh transforms map all three source vertices exactly", () => {
   const source = [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 50 }];
   const destination = [{ x: 20, y: 30 }, { x: 180, y: 40 }, { x: 170, y: 120 }];

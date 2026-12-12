@@ -24,7 +24,7 @@ export function isValidQuadrilateral(points) {
     const next = points[(index + 1) % points.length];
     return sum + point.x * next.y - next.x * point.y;
   }, 0)) / 2;
-  return area >= 1;
+  return area >= 1e-6;
 }
 
 function solveLinearSystem(matrix, values) {
