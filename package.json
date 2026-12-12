@@ -5,8 +5,9 @@
   "description": "Pixora AI multilingual creative studio foundation",
   "scripts": {
     "dev": "wrangler pages dev public",
-    "deploy": "wrangler pages deploy public",
-    "check": "node --check functions/api/status.js && node --check functions/api/generate.js && node --check public/app.js"
+    "deploy": "npx wrangler pages deploy public",
+    "check": "node --check functions/api/status.js && node --check functions/api/generate.js && node --check public/drama-session.mjs && node --check public/app.js",
+    "test": "node --test"
   },
   "devDependencies": {
     "wrangler": "^4.20.0"

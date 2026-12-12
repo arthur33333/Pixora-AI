@@ -21,6 +21,7 @@
       <div class="workspace-label" data-i18n="workspace">WORKSPACE</div>
       <nav class="nav">
         <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span data-i18n="overview">Overview</span></button>
+        <button class="nav-item" data-view="drama"><span class="nav-icon">▣</span><span data-i18n="dramaStudio">Drama Studio</span></button>
         <button class="nav-item" data-view="image"><span class="nav-icon">✳</span><span data-i18n="imageStudio">Image Studio</span><span class="nav-tag">AI</span></button>
         <button class="nav-item" data-view="video"><span class="nav-icon">▶</span><span data-i18n="videoStudio">Video Studio</span><span class="nav-tag">AI</span></button>
         <button class="nav-item" data-view="editor"><span class="nav-icon">◈</span><span data-i18n="editor">AI Editor</span></button>
@@ -52,7 +53,7 @@
         </div>
       </header>
 
-      <section class="content">
+      <section class="content" id="dashboardView">
         <div class="welcome-row">
           <div>
             <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="creativeWorkspace">YOUR CREATIVE WORKSPACE</span></div>
@@ -108,32 +109,664 @@
         </div>
         <footer><span>© 2026 Pixora AI</span><span data-i18n="footer">Made for the next generation of creators.</span><span>v0.1.0 · Foundation</span></footer>
       </section>
+
+      <section class="content drama-studio-view" id="dramaStudioView" hidden>
+        <div class="drama-page-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="dramaEyebrow">PIXORA AI · DRAMA STUDIO</span></div>
+            <h1 data-i18n="dramaTitle">Drama Studio</h1>
+            <p class="subtitle" data-i18n="dramaSubtitle">Imaginez, structurez et développez votre prochaine série.</p>
+          </div>
+          <button class="primary-button" type="button" data-drama-goto="new"><span data-i18n="dramaNewSeriesAction">Nouvelle série</span><b>＋</b></button>
+        </div>
+
+        <div class="drama-persistence-notice" role="status">
+          <span class="drama-notice-icon" aria-hidden="true">i</span>
+          <p data-i18n="dramaSessionNotice">Les projets créés ici restent en mémoire uniquement et disparaissent au rechargement. D1 n'est pas encore connecté.</p>
+        </div>
+
+        <div class="drama-series-context-bar">
+          <label for="dramaActiveSeriesSelect" data-i18n="dramaActiveSeriesLabel">Série active</label>
+          <select id="dramaActiveSeriesSelect" aria-describedby="dramaActiveSeriesHint">
+            <option value="" data-i18n="dramaChooseSeries">Choisir une série avant de modifier son contenu</option>
+          </select>
+          <span id="dramaActiveSeriesHint" data-i18n="dramaSessionOnlyHint">Les changements restent temporaires dans cette session.</span>
+        </div>
+
+        <nav class="drama-tabs" aria-label="Drama Studio" data-i18n-aria-label="dramaStudio">
+          <button class="drama-tab active" type="button" data-drama-tab="overview" aria-pressed="true" data-i18n="dramaOverviewTab">Vue d'ensemble</button>
+          <button class="drama-tab" type="button" data-drama-tab="library" aria-pressed="false" data-i18n="dramaLibraryTab">Mes séries</button>
+          <button class="drama-tab" type="button" data-drama-tab="new" aria-pressed="false" data-i18n="dramaCreateTab">Créer une série</button>
+          <button class="drama-tab" type="button" data-drama-tab="bible" aria-pressed="false" data-i18n="dramaBibleTab">Bible narrative</button>
+          <button class="drama-tab" type="button" data-drama-tab="seasons" aria-pressed="false" data-i18n="dramaSeasonsTab">Saisons</button>
+          <button class="drama-tab" type="button" data-drama-tab="episodes" aria-pressed="false" data-i18n="dramaEpisodesTab">Épisodes</button>
+          <button class="drama-tab" type="button" data-drama-tab="timeline" aria-pressed="false" data-i18n="dramaTimelineTab">Chronologie</button>
+          <button class="drama-tab" type="button" data-drama-tab="continuity" aria-pressed="false" data-i18n="continuityTab">Continuité</button>
+          <button class="drama-tab" type="button" data-drama-tab="characters" aria-pressed="false" data-i18n="dramaCharactersTab">Personnages</button>
+          <button class="drama-tab" type="button" data-drama-tab="scripts" aria-pressed="false" data-i18n="dramaScriptsTab">Scénarios</button>
+          <button class="drama-tab" type="button" data-drama-tab="storyboards" aria-pressed="false" data-i18n="dramaStoryboardsTab">Storyboards</button>
+        </nav>
+
+        <div class="drama-panels">
+          <section class="drama-panel" data-drama-panel="overview">
+            <div class="drama-overview-grid">
+              <article class="panel drama-welcome-card">
+                <span class="drama-card-kicker" data-i18n="dramaWorkspaceLabel">ESPACE DE CRÉATION</span>
+                <h2 data-i18n="dramaWelcome">Votre prochaine histoire commence ici.</h2>
+                <p data-i18n="dramaWelcomeBody">Posez les fondations de votre univers, de ses personnages et de ses saisons dans un espace dédié.</p>
+                <div class="drama-action-row">
+                  <button class="primary-button" type="button" data-drama-goto="new"><span data-i18n="dramaStartCreate">Créer un projet</span><b>↗</b></button>
+                  <button class="secondary-button" type="button" data-drama-goto="library" data-i18n="dramaOpenLibrary">Ouvrir la bibliothèque</button>
+                </div>
+              </article>
+              <article class="panel drama-recent-panel">
+                <div class="panel-heading">
+                  <div><span class="eyebrow" data-i18n="dramaLibraryTab">Mes séries</span><h2 data-i18n="dramaRecentTitle">Projets de la session</h2></div>
+                  <button class="text-button" type="button" data-drama-goto="library" data-i18n="dramaViewAll">Tout afficher ↗</button>
+                </div>
+                <div class="drama-series-list" id="dramaRecentList"></div>
+                <div class="drama-empty-state compact" id="dramaRecentEmpty">
+                  <span class="drama-empty-icon" aria-hidden="true">✧</span>
+                  <p data-i18n="dramaEmptyLibraryBody">Votre bibliothèque est prête à accueillir votre première série.</p>
+                  <button class="subtle-button" type="button" data-drama-goto="new" data-i18n="dramaAddFirstSeries">Créer la première série</button>
+                </div>
+              </article>
+            </div>
+            <div class="drama-module-grid">
+              <button class="drama-module-card" type="button" data-drama-goto="seasons"><span class="drama-module-icon">◷</span><span><b data-i18n="dramaSeasonsTab">Saisons</b><small data-i18n="dramaSeasonsDescription">Structurez l'évolution de votre histoire.</small></span><i>↗</i></button>
+              <button class="drama-module-card" type="button" data-drama-goto="episodes"><span class="drama-module-icon">▤</span><span><b data-i18n="dramaEpisodesTab">Épisodes</b><small data-i18n="dramaEpisodesDescription">Préparez vos formats courts ou longs.</small></span><i>↗</i></button>
+              <button class="drama-module-card" type="button" data-drama-goto="characters"><span class="drama-module-icon">♙</span><span><b data-i18n="dramaCharactersTab">Personnages</b><small data-i18n="dramaCharactersDescription">Développez des personnages cohérents.</small></span><i>↗</i></button>
+              <button class="drama-module-card" type="button" data-drama-goto="scripts"><span class="drama-module-icon">✎</span><span><b data-i18n="dramaScriptsTab">Scénarios</b><small data-i18n="dramaScriptsDescription">Organisez intrigues, scènes et dialogues.</small></span><i>↗</i></button>
+              <button class="drama-module-card" type="button" data-drama-goto="storyboards"><span class="drama-module-icon">▧</span><span><b data-i18n="dramaStoryboardsTab">Storyboards</b><small data-i18n="dramaStoryboardsDescription">Préparez vos séquences visuelles.</small></span><i>↗</i></button>
+            </div>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="library" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaWorkspaceLabel">ESPACE DE CRÉATION</span><h2 data-i18n="dramaLibraryTitle">Bibliothèque de séries</h2><p data-i18n="dramaLibraryDescription">Retrouvez les fiches créées dans cette session.</p></div>
+              <button class="primary-button" type="button" data-drama-goto="new"><span data-i18n="dramaNewSeriesAction">Nouvelle série</span><b>＋</b></button>
+            </div>
+            <div class="drama-series-list library-list" id="dramaLibraryList"></div>
+            <p class="drama-form-status" id="dramaLibraryStatus" role="status" aria-live="polite"></p>
+            <div class="drama-empty-state" id="dramaLibraryEmpty">
+              <span class="drama-empty-icon" aria-hidden="true">✧</span>
+              <h3 data-i18n="dramaEmptyLibraryTitle">Aucune série pour le moment</h3>
+              <p data-i18n="dramaEmptyLibraryBody">Votre bibliothèque est prête à accueillir votre première série.</p>
+              <button class="primary-button" type="button" data-drama-goto="new"><span data-i18n="dramaAddFirstSeries">Créer la première série</span><b>↗</b></button>
+            </div>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="new" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaWorkspaceLabel">ESPACE DE CRÉATION</span><h2 data-i18n="dramaFormTitle">Nouvelle série</h2><p data-i18n="dramaFormDescription">Définissez le brief initial de votre projet.</p></div>
+            </div>
+            <form class="drama-series-form" id="dramaSeriesForm">
+              <div class="drama-form-grid">
+                <div class="drama-field full-width">
+                  <label for="dramaSeriesTitle" data-i18n="dramaFieldTitle">Titre du projet</label>
+                  <input id="dramaSeriesTitle" name="title" type="text" maxlength="120" required data-i18n-placeholder="dramaTitlePlaceholder" placeholder="Ex. : Les heures silencieuses">
+                </div>
+                <div class="drama-field">
+                  <label for="dramaGenre" data-i18n="dramaFieldGenre">Genre</label>
+                  <select id="dramaGenre" name="genre" required>
+                    <option value="" selected disabled data-i18n="dramaChooseOption">Choisir un genre</option>
+                    <option value="drama" data-i18n="genreDrama">Drame</option>
+                    <option value="romance" data-i18n="genreRomance">Romance</option>
+                    <option value="thriller" data-i18n="genreThriller">Thriller</option>
+                    <option value="crime" data-i18n="genreCrime">Policier</option>
+                    <option value="historical" data-i18n="genreHistorical">Historique</option>
+                    <option value="fantasy" data-i18n="genreFantasy">Fantastique</option>
+                    <option value="scifi" data-i18n="genreScifi">Science-fiction</option>
+                    <option value="horror" data-i18n="genreHorror">Horreur</option>
+                    <option value="comedy" data-i18n="genreComedy">Comédie</option>
+                    <option value="adventure" data-i18n="genreAdventure">Aventure</option>
+                  </select>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaLanguage" data-i18n="dramaFieldLanguage">Langue principale</label>
+                  <select id="dramaLanguage" name="language" required>
+                    <option value="fr" data-i18n="languageFrench">Français</option>
+                    <option value="en" data-i18n="languageEnglish">Anglais</option>
+                    <option value="ar" data-i18n="languageArabic">Arabe</option>
+                  </select>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaAudience" data-i18n="dramaFieldAudience">Public cible</label>
+                  <select id="dramaAudience" name="audience" required>
+                    <option value="general" data-i18n="audienceGeneral">Grand public</option>
+                    <option value="family" data-i18n="audienceFamily">Familial</option>
+                    <option value="teen" data-i18n="audienceTeen">Adolescents</option>
+                    <option value="adult" data-i18n="audienceAdult">Adultes</option>
+                  </select>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaCountry" data-i18n="dramaFieldCountry">Pays / région</label>
+                  <input id="dramaCountry" name="country" type="text" maxlength="100" required data-i18n-placeholder="dramaCountryPlaceholder" placeholder="Ex. : Maroc, Québec, Corée du Sud">
+                </div>
+                <div class="drama-field full-width">
+                  <label for="dramaCulture" data-i18n="dramaFieldCulture">Contexte culturel</label>
+                  <textarea id="dramaCulture" name="culturalContext" rows="2" maxlength="1200" required data-i18n-placeholder="dramaCulturePlaceholder" placeholder="Époque, contexte social, coutumes ou repères culturels importants"></textarea>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaSeriesFormat" data-i18n="dramaFieldSeriesFormat">Format de série</label>
+                  <select id="dramaSeriesFormat" name="seriesFormat" required>
+                    <option value="mini" data-i18n="seriesFormatMini">Mini-série</option>
+                    <option value="long" data-i18n="seriesFormatLong">Série longue</option>
+                  </select>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaSeasonCount" data-i18n="dramaFieldSeasons">Nombre de saisons</label>
+                  <input id="dramaSeasonCount" name="seasons" type="number" min="1" max="30" value="1" required>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaEpisodeCount" data-i18n="dramaFieldEpisodes">Épisodes par saison</label>
+                  <input id="dramaEpisodeCount" name="episodesPerSeason" type="number" min="1" max="100" value="8" required>
+                </div>
+                <div class="drama-field">
+                  <label for="dramaDuration" data-i18n="dramaFieldDuration">Durée cible par épisode</label>
+                  <select id="dramaDuration" name="durationMinutes" required>
+                    <optgroup label="Épisodes courts" data-i18n-label="durationShortGroup">
+                      <option value="5" data-i18n="duration5">5 min</option><option value="10" data-i18n="duration10">10 min</option><option value="15" data-i18n="duration15">15 min</option>
+                    </optgroup>
+                    <optgroup label="Épisodes longs" data-i18n-label="durationLongGroup">
+                      <option value="20" data-i18n="duration20">20 min</option><option value="30" data-i18n="duration30">30 min</option><option value="45" selected data-i18n="duration45">45 min</option><option value="60" data-i18n="duration60">60 min</option><option value="90" data-i18n="duration90">90 min</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="dramaVisualStyle" data-i18n="dramaFieldVisualStyle">Style visuel</label>
+                  <select id="dramaVisualStyle" name="visualStyle" required>
+                    <option value="cinematic" data-i18n="visualStyleCinematic">Cinématographique</option>
+                    <option value="naturalistic" data-i18n="visualStyleNaturalistic">Naturalisme contemporain</option>
+                    <option value="stylized" data-i18n="visualStyleStylized">Animation stylisée</option>
+                    <option value="noir" data-i18n="visualStyleNoir">Noir / contrasté</option>
+                    <option value="period" data-i18n="visualStylePeriod">Reconstitution d'époque</option>
+                  </select>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="dramaInitialIdea" data-i18n="dramaFieldIdea">Idée initiale</label>
+                  <textarea id="dramaInitialIdea" name="initialIdea" rows="5" maxlength="5000" required data-i18n-placeholder="dramaIdeaPlaceholder" placeholder="Décrivez le concept, le conflit central ou l'émotion que vous souhaitez explorer."></textarea>
+                </div>
+              </div>
+              <div class="drama-form-footer">
+                <p data-i18n="dramaSessionFormNote">Cette fiche ne sera conservée que dans cette session jusqu'à l'intégration de D1.</p>
+                <button class="primary-button" type="submit"><span data-i18n="dramaCreateSessionButton">Ajouter à la session</span><b>＋</b></button>
+              </div>
+              <p class="drama-form-status" id="dramaFormStatus" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="bible" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaBibleTab">Bible narrative</span><h2 data-i18n="dramaBibleTitle">Bible narrative</h2><p data-i18n="dramaBibleDescription">Les repères qui assurent la cohérence de votre série.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="dramaBibleNoSeries">
+              <span class="drama-empty-icon">▤</span>
+              <h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3>
+              <p data-i18n="dramaChooseSeriesBody">Choisissez une série dans le sélecteur avant de modifier sa bible narrative.</p>
+            </div>
+            <form class="drama-entity-form drama-bible-form" id="dramaBibleForm" hidden>
+              <div class="drama-form-grid">
+                <div class="drama-field">
+                  <label for="bibleUniverse" data-i18n="bibleUniverse">Univers</label>
+                  <textarea id="bibleUniverse" name="universe" rows="3"></textarea>
+                </div>
+                <div class="drama-field">
+                  <label for="bibleEra" data-i18n="bibleEra">Époque</label>
+                  <textarea id="bibleEra" name="era" rows="3"></textarea>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="bibleMainPlot" data-i18n="bibleMainPlot">Intrigue principale</label>
+                  <textarea id="bibleMainPlot" name="mainPlot" rows="4"></textarea>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="bibleCulture" data-i18n="bibleCulture">Contexte culturel</label>
+                  <textarea id="bibleCulture" name="culturalContext" rows="3"></textarea>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="bibleLocations" data-i18n="bibleLocations">Lieux importants (un par ligne)</label>
+                  <textarea id="bibleLocations" name="locations" rows="3"></textarea>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="bibleChronology" data-i18n="bibleChronology">Repères chronologiques</label>
+                  <textarea id="bibleChronology" name="chronologyNotes" rows="3"></textarea>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="bibleRules" data-i18n="bibleRules">Règles de cohérence (une par ligne)</label>
+                  <textarea id="bibleRules" name="coherenceRules" rows="3"></textarea>
+                </div>
+                <div class="drama-field full-width">
+                  <label for="bibleSecrets" data-i18n="bibleSecrets">Secrets et révélations (un par ligne)</label>
+                  <textarea id="bibleSecrets" name="secrets" rows="3"></textarea>
+                </div>
+              </div>
+              <section class="secret-plan-manager">
+                <div class="drama-list-heading"><h3 data-i18n="secretPlanTitle">Planifier une révélation</h3><p data-i18n="secretPlanDescription">Associez un secret de la bible à un événement chronologique pour vérifier le moment de sa révélation.</p></div>
+                <div class="drama-form-grid">
+                  <div class="drama-field"><label for="secretPlanSecret" data-i18n="secretPlanSecret">Secret</label><select id="secretPlanSecret"></select></div>
+                  <div class="drama-field"><label for="secretPlanEvent" data-i18n="secretPlanEvent">Événement de révélation</label><select id="secretPlanEvent"></select></div>
+                </div>
+                <button class="subtle-button" id="createSecretPlan" type="button" data-i18n="createSecretPlanButton">Planifier la révélation</button>
+                <p class="drama-form-status" id="secretPlanStatus" role="status" aria-live="polite"></p>
+                <div class="drama-empty-state compact" id="secretPlanEmpty"><p data-i18n="secretPlanEmpty">Aucune révélation planifiée.</p></div>
+                <div class="drama-record-list" id="secretPlanList"></div>
+              </section>
+              <div class="drama-form-footer">
+                <p data-i18n="dramaSessionOnlyHint">Les changements restent temporaires dans cette session.</p>
+                <button class="primary-button" type="submit"><span data-i18n="saveBibleSession">Mettre à jour dans la session</span><b>✓</b></button>
+              </div>
+              <p class="drama-form-status" id="dramaBibleStatus" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="seasons" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaSeasonsTab">Saisons</span><h2 data-i18n="dramaSeasonsTitle">Architecture des saisons</h2><p data-i18n="seasonsWorkspaceDescription">Définissez l'arc narratif de chaque saison.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="seasonsNoSeries">
+              <span class="drama-empty-icon">◷</span><h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3>
+              <p data-i18n="selectSeriesForSeasons">Choisissez une série pour gérer ses saisons.</p>
+            </div>
+            <div id="seasonsContent" hidden>
+              <form class="drama-entity-form" id="seasonForm">
+                <h3 id="seasonFormTitle" data-i18n="seasonCreateTitle">Ajouter une saison</h3>
+                <div class="drama-form-grid">
+                  <div class="drama-field"><label for="seasonNumber" data-i18n="seasonNumber">Numéro</label><input id="seasonNumber" name="number" type="number" min="1" value="1" required></div>
+                  <div class="drama-field"><label for="seasonEpisodeCount" data-i18n="seasonEpisodeCount">Nombre d'épisodes prévu</label><input id="seasonEpisodeCount" name="episodeCount" type="number" min="1" value="8" required></div>
+                  <div class="drama-field full-width"><label for="seasonTitle" data-i18n="seasonTitle">Titre</label><input id="seasonTitle" name="title" type="text" maxlength="160" required></div>
+                  <div class="drama-field full-width"><label for="seasonSummary" data-i18n="seasonSummary">Résumé</label><textarea id="seasonSummary" name="summary" rows="3"></textarea></div>
+                  <div class="drama-field"><label for="seasonGoals" data-i18n="seasonGoals">Objectifs narratifs</label><textarea id="seasonGoals" name="narrativeGoals" rows="3"></textarea></div>
+                  <div class="drama-field"><label for="seasonMainPlot" data-i18n="seasonMainPlot">Intrigue principale</label><textarea id="seasonMainPlot" name="mainPlot" rows="3"></textarea></div>
+                  <div class="drama-field"><label for="seasonSubplots" data-i18n="seasonSubplots">Intrigues secondaires (une par ligne)</label><textarea id="seasonSubplots" name="subplots" rows="3"></textarea></div>
+                  <div class="drama-field"><label for="seasonReveals" data-i18n="seasonReveals">Révélations importantes (une par ligne)</label><textarea id="seasonReveals" name="reveals" rows="3"></textarea></div>
+                  <div class="drama-field"><label for="seasonOpening" data-i18n="seasonOpening">Début de saison</label><textarea id="seasonOpening" name="opening" rows="3"></textarea></div>
+                  <div class="drama-field"><label for="seasonConclusion" data-i18n="seasonConclusion">Conclusion de saison</label><textarea id="seasonConclusion" name="conclusion" rows="3"></textarea></div>
+                  <div class="drama-field full-width"><label for="seasonCarryForward" data-i18n="seasonCarryForward">À transmettre à la saison suivante (un par ligne)</label><textarea id="seasonCarryForward" name="carryForward" rows="3"></textarea></div>
+                </div>
+                <div class="drama-form-footer">
+                  <button class="secondary-button" id="seasonCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button>
+                  <button class="primary-button" type="submit"><span id="seasonSubmitLabel" data-i18n="seasonCreateButton">Ajouter la saison</span><b>＋</b></button>
+                </div>
+                <p class="drama-form-status" id="seasonStatus" role="status" aria-live="polite"></p>
+              </form>
+              <div class="drama-list-heading"><h3 data-i18n="seasonsListHeading">Saisons de la série</h3></div>
+              <div class="drama-empty-state compact" id="seasonListEmpty"><p data-i18n="seasonListEmpty">Aucune saison créée.</p></div>
+              <div class="drama-record-list" id="seasonList"></div>
+            </div>
+          </section>
+          <section class="drama-panel" data-drama-panel="episodes" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaEpisodesTab">Épisodes</span><h2 data-i18n="dramaEpisodesTitle">Épisodes</h2><p data-i18n="episodesWorkspaceDescription">Développez les arcs et les conséquences de chaque épisode.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="episodesNoSeries">
+              <span class="drama-empty-icon">▤</span><h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3>
+              <p data-i18n="selectSeriesForEpisodes">Choisissez une série pour gérer ses épisodes.</p>
+            </div>
+            <div id="episodesContent" hidden>
+              <div class="drama-field season-picker"><label for="episodeSeasonSelect" data-i18n="episodeSeason">Saison active</label><select id="episodeSeasonSelect"></select></div>
+              <div class="drama-empty-state compact" id="episodesNoSeason"><p data-i18n="createSeasonFirst">Créez ou sélectionnez une saison avant d'ajouter un épisode.</p><button class="subtle-button" type="button" data-drama-goto="seasons" data-i18n="openSeasonManager">Ouvrir les saisons</button></div>
+              <div id="episodeWorkspace" hidden>
+                <form class="drama-entity-form" id="episodeForm">
+                  <h3 id="episodeFormTitle" data-i18n="episodeCreateTitle">Ajouter un épisode</h3>
+                  <div class="drama-form-grid">
+                    <div class="drama-field"><label for="episodeNumber" data-i18n="episodeNumber">Numéro</label><input id="episodeNumber" name="number" type="number" min="1" value="1" required></div>
+                    <div class="drama-field"><label for="episodeStatus" data-i18n="episodeStatus">État</label><select id="episodeStatus" name="status"><option value="draft" data-i18n="statusDraft">Brouillon</option><option value="in-progress" data-i18n="statusInProgress">En cours</option><option value="completed" data-i18n="statusCompleted">Terminé</option><option value="revision" data-i18n="statusRevision">À réviser</option></select></div>
+                    <div class="drama-field full-width"><label for="episodeTitle" data-i18n="episodeTitle">Titre</label><input id="episodeTitle" name="title" type="text" maxlength="160" required></div>
+                    <div class="drama-field full-width"><label for="episodeSummary" data-i18n="episodeSummary">Résumé général</label><textarea id="episodeSummary" name="summary" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeObjective" data-i18n="episodeObjective">Objectif narratif</label><textarea id="episodeObjective" name="narrativeObjective" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeMainPlot" data-i18n="episodeMainPlot">Intrigue principale</label><textarea id="episodeMainPlot" name="mainPlot" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeSubplots" data-i18n="episodeSubplots">Intrigues secondaires (une par ligne)</label><textarea id="episodeSubplots" name="subplots" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeCharacters" data-i18n="episodeCharacters">Personnages présents</label><select id="episodeCharacters" name="characterIds" multiple size="4"></select></div>
+                    <div class="drama-field"><label for="episodeOpening" data-i18n="episodeOpening">Situation initiale</label><textarea id="episodeOpening" name="openingSituation" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeInciting" data-i18n="episodeInciting">Événement déclencheur</label><textarea id="episodeInciting" name="incitingIncident" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeConflict" data-i18n="episodeConflict">Conflit central</label><textarea id="episodeConflict" name="centralConflict" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeClimax" data-i18n="episodeClimax">Point culminant</label><textarea id="episodeClimax" name="climax" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeConclusion" data-i18n="episodeConclusion">Conclusion</label><textarea id="episodeConclusion" name="conclusion" rows="3"></textarea></div>
+                    <div class="drama-field"><label for="episodeConsequences" data-i18n="episodeConsequences">Conséquences pour la suite</label><textarea id="episodeConsequences" name="nextEpisodeConsequences" rows="3"></textarea></div>
+                    <div class="drama-field full-width"><label for="episodeTimeline" data-i18n="episodeTimelineEvents">Événements chronologiques liés</label><select id="episodeTimeline" name="timelineEventIds" multiple size="4"></select></div>
+                  </div>
+                  <div class="drama-form-footer">
+                    <button class="secondary-button" id="episodeCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button>
+                    <button class="primary-button" type="submit"><span id="episodeSubmitLabel" data-i18n="episodeCreateButton">Ajouter l'épisode</span><b>＋</b></button>
+                  </div>
+                  <p class="drama-form-status" id="episodeStatusMessage" role="status" aria-live="polite"></p>
+                </form>
+                <div class="drama-list-heading"><h3 data-i18n="episodesListHeading">Épisodes de la saison</h3></div>
+                <div class="drama-empty-state compact" id="episodeListEmpty"><p data-i18n="episodeListEmpty">Aucun épisode créé.</p></div>
+                <div class="drama-record-list" id="episodeList"></div>
+                <section class="drama-entity-form ai-context-card">
+                  <div class="drama-list-heading"><h3 data-i18n="narrativePrepTitle">Préparer le contexte narratif</h3><p data-i18n="narrativePrepDescription">Structure les données pour un futur fournisseur texte; aucun appel IA n'est effectué.</p></div>
+                  <button class="secondary-button" id="prepareNarrativeContext" type="button" data-i18n="prepareContextButton">Préparer le contexte (sans génération IA)</button>
+                  <p class="drama-form-status" id="narrativeContextStatus" role="status" aria-live="polite"></p>
+                  <pre id="narrativeContextPreview" class="narrative-context-preview" hidden></pre>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="timeline" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaTimelineTab">Chronologie</span><h2 data-i18n="dramaTimelineTitle">Chronologie et événements</h2><p data-i18n="dramaTimelineDescription">Ordonnez les moments importants de l'histoire.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="dramaTimelineNoSeries">
+              <span class="drama-empty-icon">◷</span>
+              <h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3>
+              <p data-i18n="dramaTimelineSelectHint">Choisissez une série pour consulter et modifier sa chronologie.</p>
+            </div>
+            <div id="dramaTimelineContent" hidden>
+              <form class="drama-entity-form" id="dramaTimelineForm">
+                <h3 data-i18n="dramaTimelineAddTitle">Ajouter un événement</h3>
+                <div class="drama-form-grid">
+                  <div class="drama-field">
+                    <label for="timelineOrder" data-i18n="timelineOrder">Ordre chronologique</label>
+                    <input id="timelineOrder" name="order" type="number" min="1" value="1" required>
+                  </div>
+                  <div class="drama-field">
+                    <label for="timelineMarker" data-i18n="timelineMarker">Repère temporel</label>
+                    <input id="timelineMarker" name="timeMarker" type="text" maxlength="160" data-i18n-placeholder="timelineMarkerPlaceholder" placeholder="Ex. : Hiver, année 3">
+                  </div>
+                  <div class="drama-field full-width">
+                    <label for="timelineTitle" data-i18n="timelineEventTitle">Événement</label>
+                    <input id="timelineTitle" name="title" type="text" maxlength="160" required>
+                  </div>
+                  <div class="drama-field">
+                    <label for="timelineImportance" data-i18n="timelineImportance">Importance</label>
+                    <select id="timelineImportance" name="importance" required>
+                      <option value="milestone" data-i18n="eventMilestone">Jalon important</option>
+                      <option value="reveal" data-i18n="eventReveal">Révélation</option>
+                      <option value="turning-point" data-i18n="eventTurningPoint">Tournant narratif</option>
+                    </select>
+                  </div>
+                  <div class="drama-field full-width">
+                    <label for="timelineDescription" data-i18n="timelineEventDescription">Description</label>
+                    <textarea id="timelineDescription" name="description" rows="3" maxlength="2000"></textarea>
+                  </div>
+                </div>
+                <div class="drama-form-footer">
+                  <button class="secondary-button" id="timelineCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button>
+                  <button class="primary-button" type="submit"><span id="timelineSubmitLabel" data-i18n="timelineAddButton">Ajouter à la chronologie</span><b>＋</b></button>
+                </div>
+                <p class="drama-form-status" id="timelineStatus" role="status" aria-live="polite"></p>
+              </form>
+              <div class="drama-list-heading"><h3 data-i18n="timelineEventsHeading">Événements</h3><p data-i18n="timelineOrderHint">Les événements sont affichés selon leur ordre chronologique.</p></div>
+              <div class="drama-empty-state compact" id="timelineEmpty">
+                <span class="drama-empty-icon">◷</span>
+                <p data-i18n="timelineEmpty">Aucun événement ajouté à cette chronologie.</p>
+              </div>
+              <ol class="drama-record-list timeline-list" id="timelineList"></ol>
+            </div>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="continuity" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="continuityTab">Continuité</span><h2 data-i18n="continuityTitle">Vérification de continuité</h2><p data-i18n="continuityDescription">Détecte les conflits structurels dans la chronologie, les personnages, les lieux, les secrets et les relations.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="continuityNoSeries"><h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3><p data-i18n="selectSeriesForContinuity">Choisissez une série pour lancer les contrôles.</p></div>
+            <div id="continuityContent" hidden>
+              <p class="continuity-limit-note" data-i18n="continuityLimits">Les contrôles sont déterministes et utilisent les identifiants/repères saisis. Ils n'interprètent pas le texte libre par IA et ne corrigent rien automatiquement.</p>
+              <button class="primary-button" id="runContinuityCheck" type="button"><span data-i18n="runContinuityCheck">Vérifier la continuité</span><b>✓</b></button>
+              <p class="drama-form-status" id="continuityStatus" role="status" aria-live="polite"></p>
+              <div class="continuity-summary" id="continuitySummary" hidden></div>
+              <div class="drama-empty-state compact" id="continuityEmpty"><p data-i18n="continuityNoIssues">Aucun problème détecté par les contrôles structurels.</p></div>
+              <ol class="drama-record-list" id="continuityIssueList"></ol>
+            </div>
+          </section>
+
+          <section class="drama-panel" data-drama-panel="characters" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaCharactersTab">Personnages</span><h2 data-i18n="dramaCharactersTitle">Character Studio</h2><p data-i18n="dramaCharactersDescription">Développez des personnages cohérents.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="dramaCharactersNoSeries">
+              <span class="drama-empty-icon">♙</span>
+              <h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3>
+              <p data-i18n="dramaCharactersSelectHint">Choisissez une série pour consulter et modifier ses personnages.</p>
+            </div>
+            <div class="drama-character-workspace" id="dramaCharactersContent" hidden>
+              <div class="drama-character-columns">
+                <form class="drama-entity-form" id="dramaCharacterForm">
+                  <h3 id="characterFormTitle" data-i18n="characterCreateTitle">Créer un personnage</h3>
+                  <div class="drama-form-grid">
+                    <div class="drama-field">
+                      <label for="characterName" data-i18n="characterName">Nom</label>
+                      <input id="characterName" name="name" type="text" maxlength="120" required>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterRole" data-i18n="characterRole">Rôle</label>
+                      <select id="characterRole" name="role" required>
+                        <option value="lead" data-i18n="roleLead">Principal</option>
+                        <option value="supporting" data-i18n="roleSupporting">Secondaire</option>
+                        <option value="antagonist" data-i18n="roleAntagonist">Antagoniste</option>
+                      </select>
+                    </div>
+                    <div class="drama-field full-width">
+                      <label for="characterDeathEvent" data-i18n="characterDeathEvent">Événement de décès (facultatif)</label>
+                      <select id="characterDeathEvent" name="deathTimelineEventId"></select>
+                    </div>
+                    <div class="drama-field full-width">
+                      <label for="characterPhysical" data-i18n="characterPhysical">Description physique</label>
+                      <textarea id="characterPhysical" name="physicalDescription" rows="3" maxlength="2000"></textarea>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterPersonality" data-i18n="characterPersonality">Personnalité et psychologie</label>
+                      <textarea id="characterPersonality" name="personality" rows="3" maxlength="2000"></textarea>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterBackstory" data-i18n="characterBackstory">Histoire personnelle</label>
+                      <textarea id="characterBackstory" name="backstory" rows="3" maxlength="3000"></textarea>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterMotivations" data-i18n="characterMotivations">Motivations</label>
+                      <textarea id="characterMotivations" name="motivations" rows="2" maxlength="1500"></textarea>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterGoals" data-i18n="characterGoals">Objectifs</label>
+                      <textarea id="characterGoals" name="goals" rows="2" maxlength="1500"></textarea>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterClothing" data-i18n="characterClothing">Vêtements de référence</label>
+                      <textarea id="characterClothing" name="clothing" rows="2" maxlength="1500"></textarea>
+                    </div>
+                    <div class="drama-field">
+                      <label for="characterVisualReferences" data-i18n="characterVisualReferences">Références visuelles</label>
+                      <textarea id="characterVisualReferences" name="visualReferences" rows="2" maxlength="1500" data-i18n-placeholder="characterVisualReferencesPlaceholder" placeholder="Notes descriptives ou URL d'une référence"></textarea>
+                    </div>
+                    <div class="drama-field full-width">
+                      <label for="characterStoryArc" data-i18n="characterStoryArc">Évolution dans la série</label>
+                      <textarea id="characterStoryArc" name="storyArc" rows="3" maxlength="2000"></textarea>
+                    </div>
+                  </div>
+                  <div class="drama-form-footer">
+                    <button class="secondary-button" id="characterCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button>
+                    <button class="primary-button" type="submit"><span id="characterSubmitLabel" data-i18n="characterCreateButton">Ajouter le personnage</span><b>＋</b></button>
+                  </div>
+                  <p class="drama-form-status" id="characterStatus" role="status" aria-live="polite"></p>
+                </form>
+                <section class="drama-entity-form drama-character-list-panel">
+                  <div class="drama-list-heading"><h3 data-i18n="characterRoster">Distribution</h3><p data-i18n="characterRosterHint">Les identifiants restent stables pendant cette session.</p></div>
+                  <div class="drama-empty-state compact" id="characterListEmpty">
+                    <span class="drama-empty-icon">♙</span>
+                    <p data-i18n="characterListEmpty">Aucun personnage dans cette série.</p>
+                  </div>
+                  <div class="drama-record-list" id="characterList"></div>
+                </section>
+              </div>
+              <section class="drama-entity-form drama-relationships-panel">
+                <div class="drama-list-heading"><h3 data-i18n="relationshipsTitle">Relations entre personnages</h3><p data-i18n="relationshipsHint">Les relations sont liées aux identifiants des personnages de cette série.</p></div>
+                <form id="relationshipForm">
+                  <div class="drama-form-grid relation-form-grid">
+                    <div class="drama-field">
+                      <label for="relationshipSource" data-i18n="relationshipSource">Personnage</label>
+                      <select id="relationshipSource" name="sourceCharacterId" required></select>
+                    </div>
+                    <div class="drama-field">
+                      <label for="relationshipKind" data-i18n="relationshipKind">Type de relation</label>
+                      <select id="relationshipKind" name="kind" required>
+                        <option value="family" data-i18n="relationFamily">Famille</option>
+                        <option value="friendship" data-i18n="relationFriendship">Amitié</option>
+                        <option value="love" data-i18n="relationLove">Amour</option>
+                        <option value="rivalry" data-i18n="relationRivalry">Rivalité</option>
+                        <option value="conflict" data-i18n="relationConflict">Conflit</option>
+                        <option value="alliance" data-i18n="relationAlliance">Alliance</option>
+                        <option value="betrayal" data-i18n="relationBetrayal">Trahison</option>
+                      </select>
+                    </div>
+                    <div class="drama-field">
+                      <label for="relationshipTarget" data-i18n="relationshipTarget">Personnage lié</label>
+                      <select id="relationshipTarget" name="targetCharacterId" required></select>
+                    </div>
+                    <div class="drama-field">
+                      <label for="relationshipNotes" data-i18n="relationshipNotes">Détails</label>
+                      <input id="relationshipNotes" name="notes" type="text" maxlength="1000">
+                    </div>
+                  </div>
+                  <div class="drama-form-footer">
+                    <button class="secondary-button" id="relationshipCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button>
+                    <button class="primary-button" type="submit"><span id="relationshipSubmitLabel" data-i18n="relationshipAddButton">Ajouter la relation</span><b>＋</b></button>
+                  </div>
+                  <p class="drama-form-status" id="relationshipStatus" role="status" aria-live="polite"></p>
+                </form>
+                <div class="drama-empty-state compact" id="relationshipListEmpty">
+                  <p data-i18n="relationshipListEmpty">Aucune relation définie.</p>
+                </div>
+                <div class="drama-record-list" id="relationshipList"></div>
+              </section>
+            </div>
+          </section>
+          <section class="drama-panel" data-drama-panel="scripts" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaScriptsTab">Scénarios</span><h2 data-i18n="dramaScriptsTitle">Script Studio</h2><p data-i18n="scriptEngineDescription">Organisez les actes, les scènes, les actions et les dialogues.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series>Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state" id="scriptNoSeries"><h3 data-i18n="dramaChooseSeriesTitle">Sélectionnez une série</h3><p data-i18n="selectSeriesForEpisodes">Choisissez une série pour gérer ses épisodes.</p></div>
+            <div id="scriptContent" hidden>
+              <div class="script-context-bar">
+                <div class="drama-field"><label for="scriptSeasonSelect" data-i18n="episodeSeason">Saison active</label><select id="scriptSeasonSelect"></select></div>
+                <div class="drama-field"><label for="scriptEpisodeSelect" data-i18n="activeEpisode">Épisode actif</label><select id="scriptEpisodeSelect"></select></div>
+              </div>
+              <div class="drama-empty-state compact" id="scriptNoEpisode"><p data-i18n="createEpisodeFirst">Créez ou sélectionnez un épisode avant de le découper.</p><button class="subtle-button" type="button" data-drama-goto="episodes" data-i18n="openEpisodeManager">Ouvrir les épisodes</button></div>
+              <div id="scriptWorkspace" hidden>
+                <div class="script-stage-grid">
+                  <section class="drama-entity-form">
+                    <form id="actForm">
+                      <h3 id="actFormTitle" data-i18n="actCreateTitle">Ajouter un acte</h3>
+                      <div class="drama-form-grid">
+                        <div class="drama-field"><label for="actNumber" data-i18n="actNumber">Ordre de l'acte</label><input id="actNumber" name="number" type="number" min="1" value="1" required></div>
+                        <div class="drama-field"><label for="actTitle" data-i18n="actTitle">Titre de l'acte</label><input id="actTitle" name="title" type="text" maxlength="160" required></div>
+                        <div class="drama-field full-width"><label for="actSummary" data-i18n="actSummary">Résumé de l'acte</label><textarea id="actSummary" name="summary" rows="3"></textarea></div>
+                      </div>
+                      <div class="drama-form-footer"><button class="secondary-button" id="actCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button><button class="primary-button" type="submit"><span id="actSubmitLabel" data-i18n="actCreateButton">Ajouter l'acte</span><b>＋</b></button></div>
+                      <p class="drama-form-status" id="actStatus" role="status" aria-live="polite"></p>
+                    </form>
+                  </section>
+                  <section class="drama-entity-form">
+                    <div class="drama-list-heading"><h3 data-i18n="actsListTitle">Actes de l'épisode</h3><p data-i18n="reorderHint">Utilisez les flèches pour réordonner.</p></div>
+                    <div class="drama-empty-state compact" id="actListEmpty"><p data-i18n="actListEmpty">Aucun acte créé.</p></div>
+                    <ol class="drama-record-list ordered-record-list" id="actList"></ol>
+                  </section>
+                </div>
+                <section class="drama-entity-form scene-engine-panel">
+                  <div class="drama-list-heading"><h3 data-i18n="sceneEngineTitle">Scènes de l'acte</h3><p data-i18n="sceneEntityNote">Personnages, relations, événements et secrets sont liés par identifiant.</p></div>
+                  <form id="sceneForm">
+                    <h4 id="sceneFormTitle" data-i18n="sceneCreateTitle">Ajouter une scène</h4>
+                    <div class="drama-form-grid">
+                      <div class="drama-field"><label for="sceneActSelect" data-i18n="sceneAct">Acte</label><select id="sceneActSelect" required></select></div>
+                      <div class="drama-field"><label for="sceneNumber" data-i18n="sceneNumber">Ordre de la scène</label><input id="sceneNumber" name="number" type="number" min="1" value="1" required></div>
+                      <div class="drama-field full-width"><label for="sceneTitle" data-i18n="sceneTitle">Titre</label><input id="sceneTitle" name="title" type="text" maxlength="160" required></div>
+                      <div class="drama-field"><label for="sceneDescription" data-i18n="sceneDescription">Description de la scène</label><textarea id="sceneDescription" name="description" rows="3"></textarea></div>
+                      <div class="drama-field"><label for="sceneLocation" data-i18n="sceneLocation">Lieu (doit correspondre à la bible)</label><input id="sceneLocation" name="location" type="text" maxlength="160"></div>
+                      <div class="drama-field"><label for="sceneTimeMarker" data-i18n="sceneTimeMarker">Moment / période</label><input id="sceneTimeMarker" name="timeMarker" type="text" maxlength="160"></div>
+                      <div class="drama-field"><label for="sceneCharacters" data-i18n="sceneCharacters">Personnages présents</label><select id="sceneCharacters" multiple size="4"></select></div>
+                      <div class="drama-field"><label for="sceneObjective" data-i18n="sceneObjective">Objectif dramatique</label><textarea id="sceneObjective" name="dramaticObjective" rows="3"></textarea></div>
+                      <div class="drama-field"><label for="sceneConflict" data-i18n="sceneConflict">Conflit</label><textarea id="sceneConflict" name="conflict" rows="3"></textarea></div>
+                      <div class="drama-field"><label for="sceneEmotion" data-i18n="sceneEmotion">Émotion dominante</label><input id="sceneEmotion" name="dominantEmotion" type="text" maxlength="120"></div>
+                      <div class="drama-field"><label for="sceneActions" data-i18n="sceneActions">Actions principales</label><textarea id="sceneActions" name="actions" rows="3"></textarea></div>
+                      <div class="drama-field"><label for="sceneStaging" data-i18n="sceneStaging">Mise en scène</label><textarea id="sceneStaging" name="staging" rows="3"></textarea></div>
+                      <div class="drama-field"><label for="sceneTransition" data-i18n="sceneTransition">Transition suivante</label><textarea id="sceneTransition" name="transition" rows="2"></textarea></div>
+                      <div class="drama-field"><label for="sceneTimelineEvents" data-i18n="sceneTimelineEvents">Événements chronologiques liés</label><select id="sceneTimelineEvents" multiple size="4"></select></div>
+                      <div class="drama-field"><label for="sceneRevealedSecrets" data-i18n="sceneRevealedSecrets">Secrets révélés dans cette scène</label><select id="sceneRevealedSecrets" multiple size="4"></select></div>
+                      <div class="drama-field"><label for="sceneRelationshipIds" data-i18n="sceneRelationships">Relations concernées</label><select id="sceneRelationshipIds" multiple size="4"></select></div>
+                      <div class="drama-field"><label for="sceneRelationshipState" data-i18n="sceneRelationshipState">État de ces relations</label><select id="sceneRelationshipState"><option value="active" data-i18n="relationStateActive">Active</option><option value="strained" data-i18n="relationStateStrained">Fragilisée</option><option value="ended" data-i18n="relationStateEnded">Terminée</option><option value="betrayed" data-i18n="relationStateBetrayed">Trahie</option><option value="restored" data-i18n="relationStateRestored">Rétablie</option></select></div>
+                      <div class="drama-field full-width"><label for="sceneContinuityNote" data-i18n="sceneContinuityNote">Explication de continuité (si nécessaire)</label><textarea id="sceneContinuityNote" name="continuityNote" rows="2"></textarea></div>
+                    </div>
+                    <div class="drama-form-footer"><button class="secondary-button" id="sceneCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button><button class="primary-button" type="submit"><span id="sceneSubmitLabel" data-i18n="sceneCreateButton">Ajouter la scène</span><b>＋</b></button></div>
+                    <p class="drama-form-status" id="sceneStatus" role="status" aria-live="polite"></p>
+                  </form>
+                  <div class="drama-list-heading"><h3 data-i18n="sceneListTitle">Scènes</h3></div>
+                  <div class="drama-empty-state compact" id="sceneListEmpty"><p data-i18n="sceneListEmpty">Aucune scène dans cet acte.</p></div>
+                  <ol class="drama-record-list ordered-record-list" id="sceneList"></ol>
+                </section>
+                <section class="drama-entity-form dialogue-editor">
+                  <div class="drama-list-heading"><h3 data-i18n="dialogueEditorTitle">Dialogues de la scène sélectionnée</h3><p data-i18n="dialogueCharacterConstraint">Les répliques utilisent uniquement les personnages définis et présents dans la scène.</p></div>
+                  <div class="drama-empty-state compact" id="dialogueNoScene"><p data-i18n="selectSceneForDialogues">Sélectionnez une scène pour écrire ses dialogues.</p></div>
+                  <div id="dialogueWorkspace" hidden>
+                    <form id="dialogueForm">
+                      <h4 id="dialogueFormTitle" data-i18n="dialogueCreateTitle">Ajouter une réplique</h4>
+                      <div class="drama-form-grid">
+                        <div class="drama-field"><label for="dialogueOrder" data-i18n="dialogueOrder">Ordre de parole</label><input id="dialogueOrder" name="order" type="number" min="1" value="1" required></div>
+                        <div class="drama-field"><label for="dialogueSpeaker" data-i18n="dialogueSpeaker">Personnage</label><select id="dialogueSpeaker" name="speakerCharacterId" required></select></div>
+                        <div class="drama-field full-width"><label for="dialogueText" data-i18n="dialogueText">Texte</label><textarea id="dialogueText" name="text" rows="3" required></textarea></div>
+                        <div class="drama-field"><label for="dialogueEmotion" data-i18n="dialogueEmotion">Émotion / intention</label><input id="dialogueEmotion" name="emotion" type="text" maxlength="160"></div>
+                        <div class="drama-field"><label for="dialogueDelivery" data-i18n="dialogueDelivery">Indication de jeu (facultative)</label><input id="dialogueDelivery" name="delivery" type="text" maxlength="500"></div>
+                      </div>
+                      <div class="drama-form-footer"><button class="secondary-button" id="dialogueCancelEdit" type="button" data-i18n="cancelEdit" hidden>Annuler</button><button class="primary-button" type="submit"><span id="dialogueSubmitLabel" data-i18n="dialogueCreateButton">Ajouter la réplique</span><b>＋</b></button></div>
+                      <p class="drama-form-status" id="dialogueStatus" role="status" aria-live="polite"></p>
+                    </form>
+                    <div class="drama-empty-state compact" id="dialogueListEmpty"><p data-i18n="dialogueListEmpty">Aucune réplique dans cette scène.</p></div>
+                    <ol class="drama-record-list ordered-record-list" id="dialogueList"></ol>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section class="drama-panel" data-drama-panel="storyboards" hidden>
+            <div class="drama-section-header">
+              <div><span class="eyebrow" data-i18n="dramaStoryboardsTab">Storyboards</span><h2 data-i18n="dramaStoryboardsTitle">Storyboard Studio</h2><p data-i18n="dramaStoryboardsDescription">Préparez vos séquences visuelles.</p></div>
+              <div class="drama-selected-series"><small data-i18n="dramaSelectedSeries">Projet sélectionné</small><b data-drama-active-series data-i18n="dramaNoSelection">Aucun projet sélectionné</b></div>
+            </div>
+            <div class="drama-empty-state"><span class="drama-empty-icon">▧</span><h3 data-i18n="dramaSectionReadyTitle">Espace prêt à être structuré</h3><p data-i18n="dramaSectionFutureNote">L'édition détaillée et la sauvegarde durable seront raccordées dans les prochaines phases.</p></div>
+          </section>
+        </div>
+      </section>
     </main>
   </div>
 
   <div class="modal-backdrop" id="studioModal" hidden>
-    <section class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="studio-modal" id="studioDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-      <div class="eyebrow"><span class="eyebrow-line"></span><span id="modalKicker">PIXORA STUDIO</span></div>
-      <h2 id="modalTitle">Image Studio</h2>
-      <p class="modal-description" id="modalDescription">Describe what you want to create.</p>
-      <form id="generationForm">
+      <div class="studio-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span id="modalKicker">PIXORA STUDIO</span></div>
+        <h2 id="modalTitle">Image Studio</h2>
+        <p class="modal-description" id="modalDescription">Describe what you want to create.</p>
+      </div>
+      <form id="generationForm" class="studio-controls">
         <label for="prompt" data-i18n="promptLabel">Your prompt</label>
-        <textarea id="prompt" maxlength="1600" placeholder="A cinematic editorial photograph..." required></textarea>
+        <textarea id="prompt" maxlength="1600" placeholder="Ex : Sommets enneigés au lever du soleil, lumière dorée sur les nuages, lac alpin cristallin..." required></textarea>
         <div class="form-row">
-          <div><label for="aspect" data-i18n="aspectRatio">Aspect ratio</label><select id="aspect"><option>1:1</option><option>16:9</option><option>9:16</option><option>4:5</option></select></div>
+          <div><label for="aspect" data-i18n="aspectRatio">Aspect ratio</label><select id="aspect"><option value="1:1">1:1 — Carré</option><option value="16:9">16:9 — Paysage</option><option value="9:16">9:16 — Portrait</option><option value="4:3">4:3 — Standard</option></select></div>
           <div><label for="style" data-i18n="styleLabel">Visual style</label><select id="style"><option value="cinematic">Cinematic</option><option value="photoreal">Photorealistic</option><option value="3d">3D render</option><option value="illustration">Illustration</option><option value="anime">Anime</option></select></div>
         </div>
-        <div class="upload-zone" id="uploadZone"><input type="file" id="referenceImage" accept="image/png,image/jpeg,image/webp" hidden><span class="upload-symbol">＋</span><b data-i18n="addReference">Add a reference image (optional)</b><small data-i18n="uploadHint">PNG, JPG or WEBP · Local preview only in this release</small><img id="uploadPreview" alt="Selected reference preview" hidden></div>
+        <div class="upload-zone" id="uploadZone"><input type="file" id="referenceImage" accept="image/png,image/jpeg,image/webp" hidden><span class="upload-symbol">＋</span><b data-i18n="addReference">Add a reference image (optional)</b><small data-i18n="uploadHint">PNG, JPG ou WEBP (max 5 Mo)</small><img id="uploadPreview" alt="Selected reference preview" hidden></div>
         <button class="primary-button submit-button" type="submit"><span data-i18n="generate">Generate</span><b>✦</b></button>
         <p class="api-message" id="apiMessage" role="status" aria-live="polite"></p>
-<div id="generatedResult" class="generated-result" hidden>
-  <img id="generatedImage" alt="Image générée par Pixora AI">
-  <a id="downloadImage" class="subtle-button" download="pixora-generation.jpg">Télécharger l'image</a>
-</div>
       </form>
+      <div id="generatedResult" class="generated-result" aria-live="polite">
+        <div class="image-preview">
+          <div class="result-placeholder" id="resultPlaceholder">
+            <span class="result-icon" aria-hidden="true">✧</span>
+            <p id="resultPlaceholderText">Votre image générée apparaîtra ici</p>
+          </div>
+          <img id="generatedImage" alt="Image générée par Pixora AI" hidden>
+        </div>
+        <a id="downloadImage" class="subtle-button" download="pixora-generation.jpg" hidden>Télécharger l'image</a>
+      </div>
     </section>
   </div>
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
