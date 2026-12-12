@@ -1,0 +1,12 @@
+export async function onRequestGet() {
+  return Response.json({
+    product: "Pixora AI",
+    release: "foundation-v1",
+    status: "foundation",
+    imageGeneration: "not-configured",
+    videoGeneration: "not-configured",
+    message: "Connect a server-side inference provider to enable generation."
+  }, {
+    headers: { "Cache-Control": "no-store" }
+  });
+}
