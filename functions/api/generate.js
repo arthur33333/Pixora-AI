@@ -1,8 +1,8 @@
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
   let payload;
 
   try {
-    payload = await request.json();
+    payload = await context.request.json();
   } catch {
     return Response.json({
       error: "INVALID_JSON",
@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
     }, { status: 501 });
   }
 
-  if (!env.AI) {
+  if (!context.env?.AI) {
     return Response.json({
       error: "AI_BINDING_MISSING",
       message: "La liaison Cloudflare Workers AI est absente."
@@ -55,7 +55,7 @@ export async function onRequestPost({ request, env }) {
   const fullPrompt = `${prompt}. Visual style: ${style}.`;
 
   try {
-    const result = await env.AI.run(
+    const result = await context.env.AI.run(
       "@cf/black-forest-labs/flux-1-schnell",
       {
         prompt: fullPrompt,
