@@ -206,3 +206,63 @@
 @media(max-width:760px){
   .script-stage-grid,.script-context-bar{grid-template-columns:minmax(0,1fr)}
 }
+
+:root{
+  --type-body:16px;
+  --type-control:15px;
+  --type-ui:14px;
+  --type-secondary:13px;
+}
+body{
+  font-size:var(--type-body);
+  line-height:1.5;
+}
+small{font-size:var(--type-secondary)}
+.workspace-label,.eyebrow,.card-kicker,.drama-card-kicker{font-size:12px}
+.nav-item,.breadcrumb,.credit-top,.status-row,.drama-tab{font-size:var(--type-ui)}
+.nav-tag,.credit-number small,.profile-copy small,.status-pill,.date-chip,
+.section-note,.tool-card small,.text-button,.empty-state p,.status-foot,
+.drama-series-context,.drama-series-metadata,.drama-module-card small,
+.drama-selected-series small,.drama-form-footer p,.drama-series-context-bar span,
+.drama-list-heading p,.drama-record-time,.drama-record-details dt,
+.drama-record-id,.drama-record-badge,.status-live,.drama-persistence-notice p,
+.drama-form-status,.continuity-summary,.continuity-limit-note,
+.narrative-context-preview{font-size:var(--type-secondary)}
+.credit-card p,.hero-card p,.drama-welcome-card>p,.drama-empty-state p,
+.api-message,.main footer,.art-caption,.drama-section-header p{font-size:14px}
+.profile-copy b,.tool-card b,.empty-state b,.status-row b,.drama-module-card b,
+.drama-selected-series b{font-size:var(--type-ui)}
+.nav-icon,.tool-icon{font-size:19px}
+.avatar,.top-avatar,.drama-module-card>i{font-size:14px}
+.primary-button,.secondary-button,.subtle-button,.text-button,.upgrade-button,
+.studio-modal button,.drama-record-actions button{font-size:var(--type-ui)}
+.top-actions select{font-size:var(--type-ui)}
+.status-live{letter-spacing:.04em}
+.drama-series-genre{font-size:var(--type-secondary)}
+.drama-series-card h3,.drama-record-card h4{font-size:15px}
+.drama-empty-state h3,.drama-entity-form h3{font-size:18px}
+.drama-section-header h2,.drama-welcome-card h2{line-height:1.2}
+.drama-record-details dd,.drama-record-note,.dialogue-line{font-size:14px}
+.drama-notice-icon{font-size:13px}
+.drama-field label,.drama-series-context-bar label,.studio-modal label{font-size:var(--type-ui)}
+.drama-field input,.drama-field select,.drama-field textarea,
+.drama-series-context-bar select,.studio-modal textarea,.studio-modal select,
+.studio-modal input{font-size:var(--type-control)}
+.studio-modal .modal-description{font-size:14px}
+.studio-modal .upload-zone b{font-size:var(--type-ui)}
+.studio-modal .upload-zone small{font-size:var(--type-secondary)}
+.studio-modal .result-placeholder p{font-size:14px}
+.generated-result a{font-size:var(--type-ui)}
+
+@media(max-width:760px){
+  :root{
+    --type-body:15px;
+    --type-control:15px;
+    --type-ui:14px;
+    --type-secondary:12px;
+  }
+  .content{line-height:1.55}
+  .topbar{height:auto;min-height:62px}
+  .hero-card p,.drama-welcome-card>p{max-width:100%}
+  .drama-record-id{max-width:100%}
+}

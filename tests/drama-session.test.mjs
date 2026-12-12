@@ -138,6 +138,27 @@ test("series changes isolate story bibles, characters, relationships, and events
   assert.deepEqual(store.getStoryBible(first.id).locations, ["Old harbor"]);
 });
 
+test("creating a first and second season initializes optional season fields", () => {
+  const store = makeStore();
+  const series = createSeries(store);
+  const first = store.createSeason(series.id, {
+    number: 1,
+    title: "First season",
+    episodeCount: 6
+  });
+  const second = store.createSeason(series.id, {
+    number: 2,
+    title: "Second season",
+    episodeCount: 8
+  });
+
+  assert.notEqual(first.id, second.id);
+  assert.deepEqual(store.listSeasons(series.id).map(season => season.number), [1, 2]);
+  assert.deepEqual(second.subplots, []);
+  assert.deepEqual(second.reveals, []);
+  assert.deepEqual(second.carryForward, []);
+});
+
 test("French, English, and Arabic provide every Drama Studio phase 3 translation", async () => {
   const source = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
   const blockStart = source.indexOf("const narrativeTranslations = {");

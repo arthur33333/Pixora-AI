@@ -910,8 +910,9 @@ function updateDramaSelectionLabels(){
   $("continuityContent").hidden=!selected;
   $("dramaActiveSeriesSelect").value=selected?selected.id:"";
 }
-function setFormValues(form,values){
-  Object.entries(values).forEach(([name,value])=>{
+function setFormValues(form,values={}){
+  if(!form)throw new TypeError("Form is required.");
+  Object.entries(values??{}).forEach(([name,value])=>{
     const field=form.elements.namedItem(name);
     if(!field)return;
     if(field.multiple){
