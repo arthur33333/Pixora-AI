@@ -22,18 +22,41 @@ workspace:"مساحة العمل",overview:"نظرة عامة",imageStudio:"اس
 const mockupTranslations = {
   fr: {
     mockupStudio:"Mockup calendrier",mockupEyebrow:"STUDIO MOCKUP",mockupTitle:"Calendrier en perspective",
-    mockupDescription:"Incrustez votre visuel de calendrier sur une photo de mockup, ajustez les quatre coins et exportez un PNG.",
+    mockupDescription:"Créez une scène de mockup, puis positionnez votre visuel de calendrier et exportez un PNG.",
+    mockupWorkflowLabel:"Étapes du mockup",mockupPresetsLabel:"Presets de prompt",mockupCornersLabel:"Coins de perspective",
+    mockupCanvasLabel:"Aperçu du mockup calendrier",
+    mockupStepCreate:"Créer un mockup",mockupStepAdjust:"Ajuster le calendrier",
+    mockupStepCreateDescription:"Choisissez un preset de prompt, générez-le avec le moteur d'images connecté ou importez une photo.",
+    mockupStepAdjustDescription:"Importez votre visuel de calendrier, puis positionnez-le et ajustez-le sur la scène.",
+    mockupPresetWall:"Calendrier mural",mockupPresetWallHint:"Intérieur lumineux et réaliste",
+    mockupPresetDesk:"Calendrier de bureau",mockupPresetDeskHint:"Bureau studio minimaliste",
+    mockupPresetLifestyle:"Scène éditoriale",mockupPresetLifestyleHint:"Ambiance chaleureuse",
+    mockupPromptLabel:"Décrivez la scène du mockup",
+    mockupPromptPlaceholder:"Ex. Un calendrier mural dans un intérieur lumineux, mur neutre, lumière naturelle douce...",
+    mockupStyleLabel:"Style visuel",mockupStylePhotoreal:"Photorealiste",mockupStyleCinematic:"Cinématique",
+    mockupStyle3d:"Rendu 3D",mockupStyleIllustration:"Illustration",
+    mockupGenerateScene:"Générer la scène",mockupImportPhoto:"Importer une photo",
+    mockupSceneReady:"Scène de mockup prête",mockupGeneratedScene:"Scène générée",
+    mockupContinue:"Continuer vers le réglage du calendrier",
+    mockupBackToScene:"← Retour à la scène",mockupScale:"Échelle",
+    mockupPositionX:"Position horizontale",mockupPositionY:"Position verticale",
+    mockupGenerating:"Génération de la scène en cours…",
+    mockupGenerationError:"La génération du mockup a échoué.",
+    mockupPromptRequired:"Décrivez la scène ou choisissez un preset.",
+    mockupBaseReady:"Scène prête. Vous pouvez passer à l'ajustement du calendrier.",
+    mockupSceneImported:"Photo du mockup importée. Vous pouvez passer à l'ajustement.",
     mockupPreviewTitle:"Aperçu",mockupLocalOnly:"Traitement local",
     mockupBackgroundLabel:"Photo du mockup",mockupArtworkLabel:"Visuel du calendrier",
     mockupChooseBackground:"Importer la photo du mockup",mockupChooseArtwork:"Importer le visuel du calendrier",
     mockupNoBackground:"Aucune photo de mockup sélectionnée",mockupNoArtwork:"Aucun visuel de calendrier sélectionné",
     mockupUploadHint:"PNG, JPG ou WEBP · 20 Mo maximum par image",
     mockupCornerTitle:"Positionner les quatre coins",
-    mockupCornerInstructions:"Choisissez un coin puis cliquez sur la photo. Répétez pour les quatre coins dans l'ordre.",
+    mockupCornerInstructions:"Choisissez un coin et cliquez sur la scène, ou faites glisser une poignée.",
     mockupCornerTL:"Haut gauche",mockupCornerTR:"Haut droite",mockupCornerBR:"Bas droite",mockupCornerBL:"Bas gauche",
     mockupBlendMode:"Mode de fusion",mockupBlendNormal:"Normal",mockupBlendMultiply:"Produit (Multiply)",
-    mockupOpacity:"Opacité",mockupResetCorners:"Effacer les coins",mockupExportPng:"Exporter en PNG",
-    mockupPreviewEmpty:"Importez une photo de mockup pour commencer.",
+    mockupOpacity:"Opacité",mockupResetCorners:"Réinitialiser le placement",mockupSetCornersFirst:"Placez d'abord les quatre coins.",
+    mockupExportPng:"Exporter en PNG",
+    mockupPreviewEmpty:"Générez une scène ou importez une photo de mockup pour commencer.",
     mockupNeedArtwork:"Importez le visuel du calendrier.",
     mockupNeedCorners:"Placez les quatre coins sur la photo pour prévisualiser le résultat.",
     mockupInvalidCorners:"Les coins se croisent ou ne forment pas un quadrilatère valide. Ajustez leur position.",
@@ -46,18 +69,41 @@ const mockupTranslations = {
   },
   en: {
     mockupStudio:"Calendar mockup",mockupEyebrow:"MOCKUP STUDIO",mockupTitle:"Perspective calendar",
-    mockupDescription:"Place your calendar artwork onto a mockup photo, adjust its four corners, and export a PNG.",
+    mockupDescription:"Create a mockup scene, then position your calendar artwork and export a PNG.",
+    mockupWorkflowLabel:"Mockup workflow steps",mockupPresetsLabel:"Prompt presets",mockupCornersLabel:"Perspective corners",
+    mockupCanvasLabel:"Calendar mockup preview",
+    mockupStepCreate:"Create a mockup",mockupStepAdjust:"Adjust the calendar",
+    mockupStepCreateDescription:"Choose a scene prompt preset, generate it with the connected image engine, or import your own photo.",
+    mockupStepAdjustDescription:"Import your calendar artwork, then position and refine it on the scene.",
+    mockupPresetWall:"Wall calendar",mockupPresetWallHint:"Bright, realistic interior",
+    mockupPresetDesk:"Desk calendar",mockupPresetDeskHint:"Minimal studio desk",
+    mockupPresetLifestyle:"Editorial scene",mockupPresetLifestyleHint:"Warm lifestyle setting",
+    mockupPromptLabel:"Describe the mockup scene",
+    mockupPromptPlaceholder:"E.g. A wall calendar in a bright interior, neutral wall, soft natural light...",
+    mockupStyleLabel:"Visual style",mockupStylePhotoreal:"Photorealistic",mockupStyleCinematic:"Cinematic",
+    mockupStyle3d:"3D render",mockupStyleIllustration:"Illustration",
+    mockupGenerateScene:"Generate mockup scene",mockupImportPhoto:"Import a photo instead",
+    mockupSceneReady:"Mockup scene ready",mockupGeneratedScene:"Generated scene",
+    mockupContinue:"Continue to calendar adjustment",
+    mockupBackToScene:"← Back to mockup scene",mockupScale:"Scale",
+    mockupPositionX:"Horizontal position",mockupPositionY:"Vertical position",
+    mockupGenerating:"Generating the mockup scene…",
+    mockupGenerationError:"Mockup scene generation failed.",
+    mockupPromptRequired:"Describe the scene or choose a preset.",
+    mockupBaseReady:"Scene ready. Continue to calendar adjustment.",
+    mockupSceneImported:"Mockup photo imported. Continue to adjustment.",
     mockupPreviewTitle:"Preview",mockupLocalOnly:"Local processing",
     mockupBackgroundLabel:"Mockup photo",mockupArtworkLabel:"Calendar artwork",
     mockupChooseBackground:"Choose mockup photo",mockupChooseArtwork:"Choose calendar artwork",
     mockupNoBackground:"No mockup photo selected",mockupNoArtwork:"No calendar artwork selected",
     mockupUploadHint:"PNG, JPG, or WEBP · 20 MB maximum per image",
     mockupCornerTitle:"Position the four corners",
-    mockupCornerInstructions:"Select a corner, then click the photo to place it. Repeat in order for all four corners.",
+    mockupCornerInstructions:"Select a corner and click the scene, or drag a visible handle.",
     mockupCornerTL:"Top left",mockupCornerTR:"Top right",mockupCornerBR:"Bottom right",mockupCornerBL:"Bottom left",
     mockupBlendMode:"Blend mode",mockupBlendNormal:"Normal",mockupBlendMultiply:"Multiply",
-    mockupOpacity:"Opacity",mockupResetCorners:"Clear corners",mockupExportPng:"Export PNG",
-    mockupPreviewEmpty:"Choose a mockup photo to get started.",
+    mockupOpacity:"Opacity",mockupResetCorners:"Reset placement",mockupSetCornersFirst:"Place all four corners first.",
+    mockupExportPng:"Export PNG",
+    mockupPreviewEmpty:"Generate a scene or import a mockup photo to get started.",
     mockupNeedArtwork:"Choose the calendar artwork.",
     mockupNeedCorners:"Place all four corners on the photo to preview the result.",
     mockupInvalidCorners:"The corners cross or do not form a valid quadrilateral. Adjust their positions.",
@@ -70,18 +116,41 @@ const mockupTranslations = {
   },
   ar: {
     mockupStudio:"نموذج التقويم",mockupEyebrow:"استوديو النماذج",mockupTitle:"تقويم بمنظور واقعي",
-    mockupDescription:"أدرج تصميم التقويم على صورة نموذج، واضبط الزوايا الأربع، ثم صدّر ملف PNG.",
+    mockupDescription:"أنشئ مشهد النموذج، ثم ضع تصميم التقويم واضبطه وصدّر ملف PNG.",
+    mockupWorkflowLabel:"خطوات إعداد النموذج",mockupPresetsLabel:"أوصاف جاهزة",mockupCornersLabel:"زوايا المنظور",
+    mockupCanvasLabel:"معاينة نموذج التقويم",
+    mockupStepCreate:"إنشاء نموذج",mockupStepAdjust:"ضبط التقويم",
+    mockupStepCreateDescription:"اختر وصفاً جاهزاً للمشهد، أو أنشئه بمحرك الصور المتصل، أو استورد صورتك.",
+    mockupStepAdjustDescription:"استورد تصميم التقويم ثم ضعه واضبطه على المشهد.",
+    mockupPresetWall:"تقويم جداري",mockupPresetWallHint:"غرفة مشرقة وواقعية",
+    mockupPresetDesk:"تقويم مكتبي",mockupPresetDeskHint:"مكتب استوديو بسيط",
+    mockupPresetLifestyle:"مشهد تحريري",mockupPresetLifestyleHint:"أجواء دافئة",
+    mockupPromptLabel:"صف مشهد النموذج",
+    mockupPromptPlaceholder:"مثال: تقويم جداري في غرفة مشرقة، جدار محايد، وإضاءة طبيعية ناعمة...",
+    mockupStyleLabel:"النمط البصري",mockupStylePhotoreal:"واقعي",mockupStyleCinematic:"سينمائي",
+    mockupStyle3d:"تصيير ثلاثي الأبعاد",mockupStyleIllustration:"رسم توضيحي",
+    mockupGenerateScene:"إنشاء مشهد النموذج",mockupImportPhoto:"استورد صورة بدلاً من ذلك",
+    mockupSceneReady:"مشهد النموذج جاهز",mockupGeneratedScene:"مشهد مُنشأ",
+    mockupContinue:"تابع إلى ضبط التقويم",
+    mockupBackToScene:"← العودة إلى مشهد النموذج",mockupScale:"الحجم",
+    mockupPositionX:"الموضع الأفقي",mockupPositionY:"الموضع العمودي",
+    mockupGenerating:"جارٍ إنشاء مشهد النموذج…",
+    mockupGenerationError:"فشل إنشاء مشهد النموذج.",
+    mockupPromptRequired:"صف المشهد أو اختر وصفاً جاهزاً.",
+    mockupBaseReady:"المشهد جاهز. يمكنك المتابعة لضبط التقويم.",
+    mockupSceneImported:"تم استيراد صورة النموذج. تابع إلى الضبط.",
     mockupPreviewTitle:"معاينة",mockupLocalOnly:"معالجة محلية",
     mockupBackgroundLabel:"صورة النموذج",mockupArtworkLabel:"تصميم التقويم",
     mockupChooseBackground:"اختر صورة النموذج",mockupChooseArtwork:"اختر تصميم التقويم",
     mockupNoBackground:"لم يتم اختيار صورة نموذج",mockupNoArtwork:"لم يتم اختيار تصميم التقويم",
     mockupUploadHint:"PNG أو JPG أو WEBP · الحد الأقصى 20 ميغابايت لكل صورة",
     mockupCornerTitle:"ضبط الزوايا الأربع",
-    mockupCornerInstructions:"اختر زاوية ثم انقر على الصورة لوضعها. كرر ذلك بالترتيب للزوايا الأربع.",
+    mockupCornerInstructions:"اختر زاوية وانقر على المشهد، أو اسحب إحدى المقابض الظاهرة.",
     mockupCornerTL:"أعلى اليسار",mockupCornerTR:"أعلى اليمين",mockupCornerBR:"أسفل اليمين",mockupCornerBL:"أسفل اليسار",
     mockupBlendMode:"وضع المزج",mockupBlendNormal:"عادي",mockupBlendMultiply:"ضرب (Multiply)",
-    mockupOpacity:"العتامة",mockupResetCorners:"مسح الزوايا",mockupExportPng:"تصدير PNG",
-    mockupPreviewEmpty:"اختر صورة نموذج للبدء.",
+    mockupOpacity:"العتامة",mockupResetCorners:"إعادة ضبط الموضع",mockupSetCornersFirst:"ضع الزوايا الأربع أولاً.",
+    mockupExportPng:"تصدير PNG",
+    mockupPreviewEmpty:"أنشئ مشهداً أو استورد صورة نموذج للبدء.",
     mockupNeedArtwork:"اختر تصميم التقويم.",
     mockupNeedCorners:"ضع الزوايا الأربع على الصورة لمعاينة النتيجة.",
     mockupInvalidCorners:"الزوايا متقاطعة أو لا تشكل شكلاً رباعياً صالحاً. عدّل مواقعها.",
@@ -890,6 +959,12 @@ function setLanguage(lang){
   renderSecretPlans();
   renderContinuityIssues();
   renderMockup();
+  if(mockupState.background)$("mockupBackgroundName").textContent=mockupState.backgroundName;
+  if(mockupState.artwork)$("mockupArtworkName").textContent=mockupState.artworkName;
+  const activeMockupPreset=document.querySelector("[data-mockup-preset].is-selected");
+  if(activeMockupPreset){
+    $("mockupScenePrompt").value=mockupPresetPrompts[activeMockupPreset.dataset.mockupPreset][lang];
+  }
   if(editingCharacterId){
     $("characterFormTitle").textContent=t("characterEditTitle");
     $("characterSubmitLabel").textContent=t("characterUpdateButton");
@@ -1983,13 +2058,102 @@ function openStudio(type){
   $("prompt").focus();
 }
 function closeStudio(){$("studioModal").hidden=true;}
-const mockupState={background:null,artwork:null,corners:[null,null,null,null],selectedCorner:0};
+const mockupState={
+  background:null,backgroundName:"",artwork:null,artworkName:"",corners:[null,null,null,null],
+  transformBaseCorners:null,selectedCorner:0,draggingCorner:null,step:1
+};
+let mockupGenerationToken=0;
 const mockupMaxFileBytes=20*1024*1024;
-const mockupMaxDimension=8192;
+const mockupPreviewMaxDimension=1800;
+const mockupExportMaxDimension=8192;
+const mockupPresetPrompts={
+  wall:{
+    fr:"Photographie réaliste d'un calendrier mural vierge suspendu sur un mur blanc chaud dans un intérieur moderne lumineux, lumière naturelle douce, ombres discrètes, papier texturé, page rectangulaire bien visible, sans texte ni logo.",
+    en:"Photorealistic product mockup of a blank wall calendar hanging on a warm-white wall in a bright modern home, soft natural daylight, subtle shadows, visible paper texture, clear rectangular page, no text or logos.",
+    ar:"صورة واقعية لنموذج تقويم جداري فارغ معلّق على جدار أبيض دافئ في منزل حديث ومشرق، ضوء طبيعي ناعم وظلال خفيفة وملمس ورق واضح، صفحة مستطيلة ظاهرة بلا نص أو شعارات."
+  },
+  desk:{
+    fr:"Photographie réaliste d'un calendrier de bureau vierge posé debout sur un bureau minimaliste en bois, studio moderne et calme, lumière douce de fenêtre, quelques fournitures élégantes, page rectangulaire visible, sans texte ni logo.",
+    en:"Photorealistic product mockup of a blank tent-style desk calendar standing on a minimalist wooden desk, calm modern studio, soft window light, tasteful stationery nearby, clear rectangular page, no text or logos.",
+    ar:"صورة واقعية لنموذج تقويم مكتبي فارغ قائم على مكتب خشبي بسيط، استوديو حديث وهادئ، ضوء نافذة ناعم وبعض الأدوات الأنيقة، صفحة مستطيلة واضحة بلا نص أو شعارات."
+  },
+  lifestyle:{
+    fr:"Photo éditoriale réaliste d'un calendrier vierge présenté dans une pièce contemporaine soigneusement décorée, lumière naturelle chaude, décoration neutre, matières réalistes et ombres douces, page rectangulaire bien visible, sans texte ni logo.",
+    en:"Editorial lifestyle product photograph of a blank calendar in a thoughtfully styled contemporary room, warm natural light, neutral decor, realistic materials and soft shadows, clearly visible rectangular page, no text or logos.",
+    ar:"صورة تحريرية واقعية لتقويم فارغ معروض في غرفة معاصرة منسقة بعناية، إضاءة طبيعية دافئة وديكور محايد ومواد واقعية وظلال ناعمة، صفحة مستطيلة واضحة بلا نص أو شعارات."
+  }
+};
+$("mockupScenePrompt").value=mockupPresetPrompts.wall.fr;
 function mockupStatus(key){$("mockupStatus").textContent=key?t(key):"";}
-function clearMockupCorners(){
-  mockupState.corners=[null,null,null,null];
+function setMockupStep(step){
+  mockupState.step=step;
+  $("mockupStepOne").hidden=step!==1;
+  $("mockupStepTwo").hidden=step!==2;
+  document.querySelectorAll("[data-mockup-step-indicator]").forEach(indicator=>{
+    indicator.classList.toggle("is-active",Number(indicator.dataset.mockupStepIndicator)===step);
+    indicator.classList.toggle("is-complete",Number(indicator.dataset.mockupStepIndicator)<step);
+  });
   renderMockup();
+}
+function resetMockupTransformControls(){
+  $("mockupScale").value="100";
+  $("mockupPositionX").value="0";
+  $("mockupPositionY").value="0";
+  $("mockupScaleValue").value="100%";
+  $("mockupScaleValue").textContent="100%";
+  $("mockupPositionXValue").value="0%";
+  $("mockupPositionXValue").textContent="0%";
+  $("mockupPositionYValue").value="0%";
+  $("mockupPositionYValue").textContent="0%";
+}
+function saveMockupTransformBase(){
+  mockupState.transformBaseCorners=mockupState.corners.every(Boolean)
+    ?mockupState.corners.map(point=>({...point}))
+    :null;
+}
+function applyMockupTransform(){
+  const base=mockupState.transformBaseCorners;
+  if(!base)return;
+  const scale=Number($("mockupScale").value)/100;
+  const offsetX=Number($("mockupPositionX").value)/100;
+  const offsetY=Number($("mockupPositionY").value)/100;
+  const center=base.reduce((sum,point)=>({x:sum.x+point.x/4,y:sum.y+point.y/4}),{x:0,y:0});
+  mockupState.corners=base.map(point=>({
+    x:center.x+(point.x-center.x)*scale+offsetX,
+    y:center.y+(point.y-center.y)*scale+offsetY
+  }));
+  renderMockup();
+}
+function resetMockupPlacement(){
+  mockupState.corners=[null,null,null,null];
+  mockupState.transformBaseCorners=null;
+  mockupState.selectedCorner=0;
+  mockupState.draggingCorner=null;
+  resetMockupTransformControls();
+  document.querySelectorAll("[data-mockup-corner]").forEach(button=>{
+    button.classList.toggle("is-selected",button.dataset.mockupCorner==="0");
+  });
+  renderMockup();
+}
+function selectMockupCorner(index){
+  mockupState.selectedCorner=index;
+  document.querySelectorAll("[data-mockup-corner]").forEach(button=>{
+    button.classList.toggle("is-selected",Number(button.dataset.mockupCorner)===index);
+  });
+}
+function setMockupCorner(index,x,y){
+  resetMockupTransformControls();
+  mockupState.transformBaseCorners=null;
+  mockupState.corners[index]={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};
+  saveMockupTransformBase();
+  if(!mockupState.corners.every(Boolean)){
+    const next=mockupState.corners.findIndex(point=>!point);
+    if(next>=0)selectMockupCorner(next);
+  }
+  renderMockup();
+}
+function clearMockupCorners(){
+  resetMockupPlacement();
 }
 function drawPerspectiveArtwork(context,canvas,homography){
   const cells=32;
@@ -2025,19 +2189,24 @@ function drawPerspectiveArtwork(context,canvas,homography){
     }
   }
 }
-function renderMockup(showCornerMarkers=true){
-  const canvas=$("mockupCanvas");
+function renderMockup(showCornerMarkers=true,canvas=$("mockupCanvas"),maxDimension=mockupPreviewMaxDimension,updateUi=true){
   const context=canvas.getContext("2d");
   const background=mockupState.background;
-  $("mockupPreviewEmpty").hidden=Boolean(background);
-  $("mockupExport").disabled=true;
+  if(updateUi){
+    $("mockupPreviewEmpty").hidden=Boolean(background);
+    $("mockupExport").disabled=true;
+    const placementReady=mockupState.corners.every(Boolean);
+    ["mockupScale","mockupPositionX","mockupPositionY"].forEach(id=>{
+      $(id).disabled=!placementReady;
+    });
+  }
   context.clearRect(0,0,canvas.width,canvas.height);
   if(!background){
     canvas.width=0;canvas.height=0;
-    mockupStatus("mockupPreviewEmpty");
+    if(updateUi)mockupStatus("mockupPreviewEmpty");
     return;
   }
-  const scale=Math.min(1,mockupMaxDimension/Math.max(background.width,background.height));
+  const scale=Math.min(1,maxDimension/Math.max(background.width,background.height));
   const width=Math.max(1,Math.round(background.width*scale));
   const height=Math.max(1,Math.round(background.height*scale));
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
@@ -2054,15 +2223,15 @@ function renderMockup(showCornerMarkers=true){
         context.globalCompositeOperation=$("mockupBlendMode").value;
         drawPerspectiveArtwork(context,canvas,homography);
         context.restore();
-        $("mockupExport").disabled=false;
+        if(updateUi)$("mockupExport").disabled=false;
       }catch(error){
         context.restore?.();
-        mockupStatus("mockupInvalidCorners");
+        if(updateUi)mockupStatus("mockupInvalidCorners");
         return;
       }
     }
   }
-  if(showCornerMarkers){
+  if(showCornerMarkers&&mockupState.step===2){
     mockupState.corners.forEach((point,index)=>{
       if(!point)return;
       context.beginPath();
@@ -2074,37 +2243,95 @@ function renderMockup(showCornerMarkers=true){
       context.stroke();
     });
   }
-  if(!mockupState.artwork)mockupStatus("mockupNeedArtwork");
-  else if(!allCornersSet)mockupStatus("mockupNeedCorners");
-  else if(!valid)mockupStatus("mockupInvalidCorners");
-  else mockupStatus("mockupPreviewReady");
+  if(updateUi){
+    if(mockupState.step===1)mockupStatus("mockupBaseReady");
+    else if(!mockupState.artwork)mockupStatus("mockupNeedArtwork");
+    else if(!allCornersSet)mockupStatus("mockupNeedCorners");
+    else if(!valid)mockupStatus("mockupInvalidCorners");
+    else mockupStatus("mockupPreviewReady");
+  }
+}
+function setMockupBackground(bitmap,name){
+  const previous=mockupState.background;
+  mockupState.background=bitmap;
+  mockupState.backgroundName=name;
+  if(previous)previous.close();
+  $("mockupBackgroundName").textContent=name;
+  $("mockupSelectedScene").hidden=false;
+  $("mockupContinue").disabled=false;
+  resetMockupPlacement();
+  setMockupStep(1);
 }
 async function loadMockupImage(file,target){
   if(!file)return;
+  const setUploadStatus=key=>{
+    if(target==="background")$("mockupCreatorStatus").textContent=t(key);
+    else mockupStatus(key);
+  };
   if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
-    mockupStatus("mockupImageInvalid");return;
+    setUploadStatus("mockupImageInvalid");return;
   }
-  if(file.size>mockupMaxFileBytes){mockupStatus("mockupImageTooLarge");return;}
+  if(file.size>mockupMaxFileBytes){setUploadStatus("mockupImageTooLarge");return;}
   try{
     const bitmap=await createImageBitmap(file);
-    const previous=mockupState[target];
-    mockupState[target]=bitmap;
-    if(previous)previous.close();
-    const nameId=target==="background"?"mockupBackgroundName":"mockupArtworkName";
-    $(nameId).textContent=file.name;
-    if(target==="background")clearMockupCorners();
-    renderMockup();
+    if(target==="background"){
+      setMockupBackground(bitmap,file.name);
+      $("mockupCreatorStatus").textContent=t("mockupSceneImported");
+    }else{
+      const previous=mockupState.artwork;
+      mockupState.artwork=bitmap;
+      mockupState.artworkName=file.name;
+      if(previous)previous.close();
+      $("mockupArtworkName").textContent=file.name;
+      renderMockup();
+    }
   }catch(error){
-    mockupStatus("mockupImageLoadError");
+    setUploadStatus("mockupImageLoadError");
+  }
+}
+async function generateMockupScene(){
+  const prompt=$("mockupScenePrompt").value.trim();
+  if(!prompt){
+    $("mockupCreatorStatus").textContent=t("mockupPromptRequired");
+    $("mockupScenePrompt").focus();
+    return;
+  }
+  const button=$("mockupGenerate");
+  const generationToken=++mockupGenerationToken;
+  button.disabled=true;
+  $("mockupContinue").disabled=true;
+  $("mockupCreatorStatus").textContent=t("mockupGenerating");
+  try{
+    const response=await fetch("/api/generate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({type:"image",prompt,style:$("mockupSceneStyle").value})
+    });
+    const data=await response.json();
+    if(!response.ok||!data.success||data.type!=="image"||typeof data.image!=="string"){
+      throw new Error(data.message||t("providerMissing"));
+    }
+    const imageResponse=await fetch(data.image);
+    if(!imageResponse.ok)throw new Error(t("mockupImageLoadError"));
+    const bitmap=await createImageBitmap(await imageResponse.blob());
+    if(generationToken!==mockupGenerationToken){bitmap.close();return;}
+    setMockupBackground(bitmap,`${t("mockupGeneratedScene")} · ${data.model||"Workers AI"}`);
+    $("mockupCreatorStatus").textContent=t("mockupBaseReady");
+  }catch(error){
+    $("mockupCreatorStatus").textContent=`${t("mockupGenerationError")} ${error.message||t("providerMissing")}`;
+  }finally{
+    button.disabled=false;
+    $("mockupContinue").disabled=!mockupState.background;
   }
 }
 async function exportMockupPng(){
   if(!mockupState.background||!mockupState.artwork
     ||!mockupState.corners.every(Boolean)||!isValidQuadrilateral(mockupState.corners))return;
-  renderMockup(false);
+  const exportCanvas=document.createElement("canvas");
   try{
+    renderMockup(false,exportCanvas,mockupExportMaxDimension,false);
     const blob=await new Promise((resolve,reject)=>{
-      $("mockupCanvas").toBlob(result=>{
+      exportCanvas.toBlob(result=>{
         if(result)resolve(result);else reject(new Error("Canvas PNG encoding failed."));
       },"image/png");
     });
@@ -2117,6 +2344,8 @@ async function exportMockupPng(){
   }catch(error){
     mockupStatus("mockupExportError");
   }finally{
+    exportCanvas.width=0;
+    exportCanvas.height=0;
     renderMockup();
   }
 }
@@ -2148,26 +2377,85 @@ function navigate(view){
   }
 }
 document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.view)));
-document.querySelectorAll("[data-mockup-corner]").forEach(button=>button.addEventListener("click",()=>{
-  mockupState.selectedCorner=Number(button.dataset.mockupCorner);
-  document.querySelectorAll("[data-mockup-corner]").forEach(cornerButton=>{
-    cornerButton.classList.toggle("is-selected",cornerButton===button);
+document.querySelectorAll("[data-mockup-preset]").forEach(button=>button.addEventListener("click",()=>{
+  const prompt=mockupPresetPrompts[button.dataset.mockupPreset]?.[currentLanguage];
+  if(!prompt)return;
+  $("mockupScenePrompt").value=prompt;
+  $("mockupSceneStyle").value="photoreal";
+  document.querySelectorAll("[data-mockup-preset]").forEach(preset=>{
+    preset.classList.toggle("is-selected",preset===button);
   });
-  const label=t(button.dataset.i18n);
-  renderMockup();
-  $("mockupStatus").textContent=t("mockupCornerSelected").replace("{corner}",label);
+  $("mockupCreatorStatus").textContent="";
 }));
-$("mockupBackgroundInput").addEventListener("change",event=>loadMockupImage(event.currentTarget.files[0],"background"));
-$("mockupArtworkInput").addEventListener("change",event=>loadMockupImage(event.currentTarget.files[0],"artwork"));
-$("mockupCanvas").addEventListener("click",event=>{
+$("mockupScenePrompt").addEventListener("input",()=>{
+  document.querySelectorAll("[data-mockup-preset]").forEach(button=>button.classList.remove("is-selected"));
+});
+$("mockupGenerate").addEventListener("click",generateMockupScene);
+$("mockupContinue").addEventListener("click",()=>{
   if(!mockupState.background)return;
-  const bounds=event.currentTarget.getBoundingClientRect();
+  setMockupStep(2);
+});
+$("mockupBackToScene").addEventListener("click",()=>setMockupStep(1));
+document.querySelectorAll("[data-mockup-corner]").forEach(button=>button.addEventListener("click",()=>{
+  selectMockupCorner(Number(button.dataset.mockupCorner));
+  renderMockup();
+}));
+$("mockupBackgroundInput").addEventListener("change",event=>{
+  mockupGenerationToken+=1;
+  loadMockupImage(event.currentTarget.files[0],"background");
+});
+$("mockupArtworkInput").addEventListener("change",event=>loadMockupImage(event.currentTarget.files[0],"artwork"));
+$("mockupCanvas").addEventListener("pointerdown",event=>{
+  if(!mockupState.background)return;
+  event.preventDefault();
+  const canvas=event.currentTarget;
+  const bounds=canvas.getBoundingClientRect();
   const x=(event.clientX-bounds.left)/bounds.width;
   const y=(event.clientY-bounds.top)/bounds.height;
+  const nearest=mockupState.corners.reduce((closest,point,index)=>{
+    if(!point)return closest;
+    const distance=Math.hypot((point.x-x)*bounds.width,(point.y-y)*bounds.height);
+    return distance<closest.distance?{index,distance}:closest;
+  },{index:-1,distance:Infinity});
+  if(nearest.distance<24){
+    selectMockupCorner(nearest.index);
+    resetMockupTransformControls();
+    mockupState.transformBaseCorners=null;
+    mockupState.draggingCorner=nearest.index;
+    canvas.setPointerCapture(event.pointerId);
+    renderMockup();
+    return;
+  }
   if(x<0||x>1||y<0||y>1)return;
-  mockupState.corners[mockupState.selectedCorner]={x,y};
-  renderMockup();
+  setMockupCorner(mockupState.selectedCorner,x,y);
 });
+$("mockupCanvas").addEventListener("pointermove",event=>{
+  if(mockupState.draggingCorner===null)return;
+  const bounds=event.currentTarget.getBoundingClientRect();
+  setMockupCorner(
+    mockupState.draggingCorner,
+    (event.clientX-bounds.left)/bounds.width,
+    (event.clientY-bounds.top)/bounds.height
+  );
+});
+const finishMockupCornerDrag=()=>{
+  if(mockupState.draggingCorner===null)return;
+  mockupState.draggingCorner=null;
+  saveMockupTransformBase();
+  renderMockup();
+};
+$("mockupCanvas").addEventListener("pointerup",finishMockupCornerDrag);
+$("mockupCanvas").addEventListener("pointercancel",finishMockupCornerDrag);
+[
+  ["mockupScale","mockupScaleValue","%"],
+  ["mockupPositionX","mockupPositionXValue","%"],
+  ["mockupPositionY","mockupPositionYValue","%"]
+].forEach(([inputId,outputId,suffix])=>$(inputId).addEventListener("input",event=>{
+  const output=`${event.currentTarget.value}${suffix}`;
+  $(outputId).value=output;
+  $(outputId).textContent=output;
+  applyMockupTransform();
+}));
 $("mockupBlendMode").addEventListener("change",renderMockup);
 $("mockupOpacity").addEventListener("input",event=>{
   $("mockupOpacityValue").value=`${event.currentTarget.value}%`;
